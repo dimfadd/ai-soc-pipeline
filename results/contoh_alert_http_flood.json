@@ -1,0 +1,51 @@
+{
+  "@timestamp": "2026-12-28T03:39:07.282+00:00",
+  "alert_id": "0cc1c17464724cb4",
+  "src_pseudo": "src-9ac61fce7723",
+  "dest_port": 80,
+  "proto": "TCP",
+  "app_proto": "http",
+  "threat_score": 0.9996,
+  "classification": "http_flood",
+  "model_version": "v2",
+  "inference_ms": 4.589,
+  "pipeline_ms": 6303.73,
+  "alerts_60s": 954,
+  "top_features": [
+    {
+      "name": "flows_600s",
+      "value": 4381.0,
+      "shap": 3.4619
+    },
+    {
+      "name": "ports_600s",
+      "value": 2048.0,
+      "shap": 0.5969
+    },
+    {
+      "name": "ssh_flows_600s",
+      "value": 307.0,
+      "shap": 0.1175
+    },
+    {
+      "name": "same_port_60s",
+      "value": 0.9721,
+      "shap": 0.0734
+    },
+    {
+      "name": "dbytes",
+      "value": 9042.0,
+      "shap": 0.0511
+    }
+  ],
+  "mitre": {
+    "tactic_id": "TA0040",
+    "tactic": "Impact",
+    "technique_id": "T1499.002",
+    "technique": "Service Exhaustion Flood"
+  },
+  "response": {
+    "action": "would_block",
+    "mode": "monitor"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "auto_block_reps": [
+    {
+      "rep": 1,
+      "ip": "172.30.2.11",
+      "n_flow": 1024,
+      "n_alert": 1024,
+      "mttd_s": 1.586,
+      "mttr_s": 0.142,
+      "suricata_publish_lag_median_s": 3.438,
+      "blocked": true,
+      "enforce_latency_s": 0.057
+    },
+    {
+      "rep": 2,
+      "ip": "172.30.2.12",
+      "n_flow": 1024,
+      "n_alert": 1024,
+      "mttd_s": 2.738,
+      "mttr_s": 0.092,
+      "suricata_publish_lag_median_s": 5.489,
+      "blocked": true,
+      "enforce_latency_s": 0.008
+    },
+    {
+      "rep": 3,
+      "ip": "172.30.2.13",
+      "n_flow": 1024,
+      "n_alert": 1024,
+      "mttd_s": 1.687,
+      "mttr_s": 0.071,
+      "suricata_publish_lag_median_s": 3.56,
+      "blocked": true,
+      "enforce_latency_s": 0.043
+    },
+    {
+      "rep": 4,
+      "ip": "172.30.2.14",
+      "n_flow": 1024,
+      "n_alert": 1024,
+      "mttd_s": 1.914,
+      "mttr_s": 0.067,
+      "suricata_publish_lag_median_s": 4.703,
+      "blocked": true,
+      "enforce_latency_s": 0.02
+    },
+    {
+      "rep": 5,
+      "ip": "172.30.2.15",
+      "n_flow": 1024,
+      "n_alert": 1024,
+      "mttd_s": 2.198,
+      "mttr_s": 0.195,
+      "suricata_publish_lag_median_s": 5.06,
+      "blocked": true,
+      "enforce_latency_s": 0.165
+    },
+    {
+      "rep": 6,
+      "ip": "172.30.2.16",
+      "n_flow": 1024,
+      "n_alert": 1024,
+      "mttd_s": 2.11,
+      "mttr_s": 0.056,
+      "suricata_publish_lag_median_s": 4.019,
+      "blocked": true,
+      "enforce_latency_s": 0.03
+    },
+    {
+      "rep": 7,
+      "ip": "172.30.2.11",
+      "n_flow": 1024,
+      "n_alert": 1024,
+      "mttd_s": 1.357,
+      "mttr_s": 0.073,
+      "suricata_publish_lag_median_s": 3.233,
+      "blocked": true,
+      "enforce_latency_s": 0.049
+    },
+    {
+      "rep": 8,
+      "ip": "172.30.2.12",
+      "n_flow": 1024,
+      "n_alert": 1024,
+      "mttd_s": 1.868,
+      "mttr_s": 0.14,
+      "suricata_publish_lag_median_s": 3.775,
+      "blocked": true,
+      "enforce_latency_s": 0.116
+    },
+    {
+      "rep": 9,
+      "ip": "172.30.2.13",
+      "n_flow": 1024,
+      "n_alert": 1024,
+      "mttd_s": 2.019,
+      "mttr_s": 0.143,
+      "suricata_publish_lag_median_s": 3.955,
+      "blocked": true,
+      "enforce_latency_s": 0.124
+    },
+    {
+      "rep": 10,
+      "ip": "172.30.2.14",
+      "n_flow": 1024,
+      "n_alert": 1024,
+      "mttd_s": 2.02,
+      "mttr_s": 0.141,
+      "suricata_publish_lag_median_s": 4.925,
+      "blocked": true,
+      "enforce_latency_s": 0.112
+    }
+  ],
+  "jumlah_blokir_sukses": 10,
+  "mttd_s_definisi": "flow.start serangan pertama -> alert pertama",
+  "mttd_s": {
+    "median": 1.966,
+    "min": 1.357,
+    "max": 2.738,
+    "n": 10
+  },
+  "mttr_s_definisi": "alert pertama -> aturan iptables aktif (enforcer)",
+  "mttr_s": {
+    "median": 0.116,
+    "min": 0.056,
+    "max": 0.195,
+    "n": 10
+  },
+  "jeda_penerbitan_suricata_s": {
+    "median": 3.987,
+    "min": 3.233,
+    "max": 5.489,
+    "n": 10
+  },
+  "whitelist": {
+    "hasil": "{\"action\":\"suppressed_whitelist\",\"mode\":\"enforce\"}",
+    "catatan": "serangan dari IP whitelist harus suppressed_whitelist"
+  },
+  "eskalasi_alerts60s_kurang": "{\"action\":\"escalate\",\"mode\":\"enforce\"}",
+  "eskalasi_rate_limit": [
+    "{\"action\":\"block\",\"mode\":\"enforce\"}",
+    "{\"action\":\"block\",\"mode\":\"enforce\"}",
+    "{\"action\":\"block\",\"mode\":\"enforce\"}",
+    "{\"action\":\"block\",\"mode\":\"enforce\"}",
+    "{\"action\":\"block\",\"mode\":\"enforce\"}",
+    "{\"action\":\"escalate\",\"mode\":\"enforce\"}",
+    "{\"action\":\"escalate\",\"mode\":\"enforce\"}",
+    "{\"action\":\"escalate\",\"mode\":\"enforce\"}"
+  ],
+  "persetujuan_analis (skrip)": "{\"action\":\"block\"}",
+  "rollback (skrip)": "{\"action\":\"unblock\"}",
+  "iptables_setelah_10x": [
+    "-P INPUT ACCEPT",
+    "-A INPUT -s 172.30.2.14/32 -j DROP"
+  ],
+  "iptables_setelah_rollback": [
+    "-P INPUT ACCEPT",
+    "-A INPUT -s 172.30.3.24/32 -j DROP",
+    "-A INPUT -s 172.30.3.23/32 -j DROP",
+    "-A INPUT -s 172.30.3.22/32 -j DROP",
+    "-A INPUT -s 172.30.3.21/32 -j DROP",
+    "-A INPUT -s 172.30.3.20/32 -j DROP"
+  ],
+  "catatan_persetujuan": "Persetujuan & rollback dijalankan oleh SKRIP uji, bukan analis manusia."
+}

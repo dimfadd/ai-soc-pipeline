@@ -1,0 +1,7 @@
+{
+  "block_score": 0.9,
+  "block_min_alerts_60s": 3,
+  "block_ttl_seconds": 600,
+  "max_blocks_per_minute": 5,
+  "whitelist": ["172.30.0.1/32", "172.30.0.10/32", "172.30.1.250/32"]
+}

@@ -1,0 +1,61 @@
+{
+  "threshold": 0.0071,
+  "n_test": 1477,
+  "fpr_overall": 0.0287,
+  "per_class": [
+    {
+      "class": "benign",
+      "precision": 1.0,
+      "recall": 0.9713,
+      "f1": 0.9854,
+      "support": 174
+    },
+    {
+      "class": "port_scan",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 600
+    },
+    {
+      "class": "brute_force",
+      "precision": 0.9626,
+      "recall": 1.0,
+      "f1": 0.981,
+      "support": 103
+    },
+    {
+      "class": "http_flood",
+      "precision": 0.9983,
+      "recall": 1.0,
+      "f1": 0.9992,
+      "support": 600
+    }
+  ],
+  "confusion": [
+    [
+      169,
+      0,
+      4,
+      1
+    ],
+    [
+      0,
+      600,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      103,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      600
+    ]
+  ]
+}

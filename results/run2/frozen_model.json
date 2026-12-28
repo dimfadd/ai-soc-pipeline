@@ -1,0 +1,14 @@
+{
+  "model_sha256": "c747d0fab385acdf0f32d28f093681da5905c187af3c0c6c71c0d8a20504d101",
+  "frozen_at": "2026-12-28T07:12:22+00:00",
+  "selected": "xgb_flow",
+  "feature_set": "flow",
+  "threshold": 0.00047,
+  "seed": 42,
+  "baseline": {
+    "model": "logreg_v2",
+    "threshold": 0.36522,
+    "sha256": "1d64821f9543476dcfa41ab96d4e559fde3481ba5ea24224b03d30f10cf49473",
+    "file": "baseline_lr.joblib"
+  }
+}

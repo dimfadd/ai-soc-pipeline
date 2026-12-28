@@ -1,0 +1,2453 @@
+{
+  "master_seed": 20261228,
+  "ip_pool": [
+    "172.30.2.11",
+    "172.30.2.12",
+    "172.30.2.13",
+    "172.30.2.14",
+    "172.30.2.15",
+    "172.30.2.16"
+  ],
+  "attacks": [
+    "port_scan",
+    "brute_force",
+    "http_flood"
+  ],
+  "batches": {
+    "A": {
+      "split": "train",
+      "sessions": [
+        {
+          "id": "train01",
+          "split": "train",
+          "seed": 2026122800,
+          "first_attack": "port_scan",
+          "attackers": [
+            "172.30.2.11",
+            "172.30.2.15",
+            "172.30.2.13"
+          ],
+          "benigns": [
+            "172.30.2.12",
+            "172.30.2.16",
+            "172.30.2.14"
+          ],
+          "ip_roles": {
+            "172.30.2.12": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.30",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.40",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.50",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "attacker",
+              "attack": "port_scan",
+              "cont_benign": true,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-900",
+                    "TIMING": "T3"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "120",
+                    "RMIN": "0.50",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f1,f8,f64,f512"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama"
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "attacker",
+              "attack": "http_flood",
+              "cont_benign": false,
+              "delay": 12,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "18",
+                    "PAR": "12",
+                    "FILE": "f8.bin"
+                  }
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "attacker",
+              "attack": "brute_force",
+              "cont_benign": false,
+              "delay": 20,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "postgres oracle test",
+                    "THREADS": "16"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "train02",
+          "split": "train",
+          "seed": 2026122801,
+          "first_attack": "brute_force",
+          "attackers": [
+            "172.30.2.14",
+            "172.30.2.11",
+            "172.30.2.13"
+          ],
+          "benigns": [
+            "172.30.2.12",
+            "172.30.2.16",
+            "172.30.2.15"
+          ],
+          "ip_roles": {
+            "172.30.2.12": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.60",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.40",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.50",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.70",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "attacker",
+              "attack": "brute_force",
+              "cont_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "guest labuser ubuntu postgres",
+                    "THREADS": "16"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "attacker",
+              "attack": "http_flood",
+              "cont_benign": true,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "14",
+                    "PAR": "12",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "120",
+                    "RMIN": "0.50",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f1,f8,f64,f512"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama"
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "attacker",
+              "attack": "port_scan",
+              "cont_benign": false,
+              "delay": 16,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "20-1800",
+                    "TIMING": "T3"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "train03",
+          "split": "train",
+          "seed": 2026122802,
+          "first_attack": "http_flood",
+          "attackers": [
+            "172.30.2.16",
+            "172.30.2.12",
+            "172.30.2.14"
+          ],
+          "benigns": [
+            "172.30.2.13",
+            "172.30.2.11",
+            "172.30.2.15"
+          ],
+          "ip_roles": {
+            "172.30.2.13": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.50",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.70",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.60",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "benign",
+              "delay": 0,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.60",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "attacker",
+              "attack": "http_flood",
+              "cont_benign": true,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "24",
+                    "PAR": "16",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "120",
+                    "RMIN": "0.50",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.70",
+                    "FILES": "f8,f64,f512,f2048"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama"
+                }
+              ]
+            },
+            "172.30.2.12": {
+              "role": "attacker",
+              "attack": "port_scan",
+              "cont_benign": false,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1500",
+                    "TIMING": "T4"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "attacker",
+              "attack": "brute_force",
+              "cont_benign": false,
+              "delay": 16,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "oracle test postgres",
+                    "THREADS": "16"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "train04",
+          "split": "train",
+          "seed": 2026122803,
+          "first_attack": "port_scan",
+          "attackers": [
+            "172.30.2.15",
+            "172.30.2.12",
+            "172.30.2.16"
+          ],
+          "benigns": [
+            "172.30.2.13",
+            "172.30.2.14",
+            "172.30.2.11"
+          ],
+          "ip_roles": {
+            "172.30.2.13": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.30",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f1,f8,f64"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.30",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.50",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "attacker",
+              "attack": "port_scan",
+              "cont_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1500",
+                    "TIMING": "T3"
+                  }
+                }
+              ]
+            },
+            "172.30.2.12": {
+              "role": "attacker",
+              "attack": "brute_force",
+              "cont_benign": true,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "ubuntu admin postgres guest oracle",
+                    "THREADS": "12"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "100",
+                    "RMIN": "0.60",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f8,f64,f512,f2048"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama"
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "attacker",
+              "attack": "http_flood",
+              "cont_benign": false,
+              "delay": 16,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "14",
+                    "PAR": "16",
+                    "FILE": "f64.bin"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "train05",
+          "split": "train",
+          "seed": 2026122804,
+          "first_attack": "brute_force",
+          "attackers": [
+            "172.30.2.11",
+            "172.30.2.12",
+            "172.30.2.13"
+          ],
+          "benigns": [
+            "172.30.2.15",
+            "172.30.2.14",
+            "172.30.2.16"
+          ],
+          "ip_roles": {
+            "172.30.2.15": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.30",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f1,f8,f64"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "benign",
+              "delay": 0,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.60",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.50",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "attacker",
+              "attack": "brute_force",
+              "cont_benign": true,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "oracle admin guest postgres",
+                    "THREADS": "16"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "120",
+                    "RMIN": "0.50",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f1,f8,f64"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama"
+                }
+              ]
+            },
+            "172.30.2.12": {
+              "role": "attacker",
+              "attack": "http_flood",
+              "cont_benign": false,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "18",
+                    "PAR": "16",
+                    "FILE": "f8.bin"
+                  }
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "attacker",
+              "attack": "port_scan",
+              "cont_benign": false,
+              "delay": 25,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-2048",
+                    "TIMING": "T3"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "train06",
+          "split": "train",
+          "seed": 2026122805,
+          "first_attack": "http_flood",
+          "attackers": [
+            "172.30.2.14",
+            "172.30.2.15",
+            "172.30.2.12"
+          ],
+          "benigns": [
+            "172.30.2.11",
+            "172.30.2.16",
+            "172.30.2.13"
+          ],
+          "ip_roles": {
+            "172.30.2.11": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.40",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.30",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.50",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "attacker",
+              "attack": "http_flood",
+              "cont_benign": true,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "14",
+                    "PAR": "6",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "80",
+                    "RMIN": "0.50",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.70",
+                    "FILES": "f1,f8,f64"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama"
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "attacker",
+              "attack": "port_scan",
+              "cont_benign": false,
+              "delay": 16,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-2048",
+                    "TIMING": "T3"
+                  }
+                }
+              ]
+            },
+            "172.30.2.12": {
+              "role": "attacker",
+              "attack": "brute_force",
+              "cont_benign": false,
+              "delay": 25,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "test guest postgres root ubuntu",
+                    "THREADS": "8"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "B": {
+      "split": "val",
+      "kind": "base",
+      "sessions": [
+        {
+          "id": "val01",
+          "split": "val",
+          "seed": 2026122806,
+          "kind": "base",
+          "first_attack": "port_scan",
+          "cont_after": null,
+          "attackers": [
+            "172.30.2.12",
+            "172.30.2.15",
+            "172.30.2.14"
+          ],
+          "benigns": [
+            "172.30.2.13",
+            "172.30.2.16",
+            "172.30.2.11"
+          ],
+          "ip_roles": {
+            "172.30.2.13": {
+              "role": "benign",
+              "delay": 0,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.50",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.70",
+                    "FILES": "f1,f8,f64"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "benign",
+              "delay": 0,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.30",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f1,f8,f64"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.30",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f1,f8,f64"
+                  }
+                }
+              ]
+            },
+            "172.30.2.12": {
+              "role": "attacker",
+              "attack": "port_scan",
+              "cont_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-900",
+                    "TIMING": "T4"
+                  }
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "attacker",
+              "attack": "http_flood",
+              "cont_benign": true,
+              "delay": 16,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "14",
+                    "PAR": "6",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "80",
+                    "RMIN": "0.40",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f8,f64,f512,f2048"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "http_flood"
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "attacker",
+              "attack": "brute_force",
+              "cont_benign": false,
+              "delay": 25,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "labuser root postgres",
+                    "THREADS": "12"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "val02",
+          "split": "val",
+          "seed": 2026122807,
+          "kind": "base",
+          "first_attack": "brute_force",
+          "cont_after": null,
+          "attackers": [
+            "172.30.2.15",
+            "172.30.2.16",
+            "172.30.2.11"
+          ],
+          "benigns": [
+            "172.30.2.12",
+            "172.30.2.14",
+            "172.30.2.13"
+          ],
+          "ip_roles": {
+            "172.30.2.12": {
+              "role": "benign",
+              "delay": 0,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.60",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f1,f8,f64"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.30",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.50",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "attacker",
+              "attack": "brute_force",
+              "cont_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "postgres guest labuser ubuntu",
+                    "THREADS": "12"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "attacker",
+              "attack": "http_flood",
+              "cont_benign": false,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "14",
+                    "PAR": "6",
+                    "FILE": "f8.bin"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "attacker",
+              "attack": "port_scan",
+              "cont_benign": true,
+              "delay": 25,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1024",
+                    "TIMING": "T4"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "80",
+                    "RMIN": "0.40",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.70",
+                    "FILES": "f1,f8,f64,f512"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "port_scan"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "C": {
+      "split": "test",
+      "kind": "base",
+      "sessions": [
+        {
+          "id": "test01",
+          "split": "test",
+          "seed": 2026122808,
+          "kind": "base",
+          "first_attack": "http_flood",
+          "cont_after": "port_scan",
+          "attackers": [
+            "172.30.2.12",
+            "172.30.2.14",
+            "172.30.2.11"
+          ],
+          "benigns": [
+            "172.30.2.15",
+            "172.30.2.13",
+            "172.30.2.16"
+          ],
+          "ip_roles": {
+            "172.30.2.15": {
+              "role": "benign",
+              "delay": 0,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.50",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f1,f8,f64"
+                  }
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "benign",
+              "delay": 0,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.60",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f1,f8,f64"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.30",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.12": {
+              "role": "attacker",
+              "attack": "http_flood",
+              "cont_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "24",
+                    "PAR": "6",
+                    "FILE": "f8.bin"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "attacker",
+              "attack": "port_scan",
+              "cont_benign": true,
+              "delay": 12,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1024",
+                    "TIMING": "T4"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "80",
+                    "RMIN": "0.50",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f1,f8,f64"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "port_scan"
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "attacker",
+              "attack": "brute_force",
+              "cont_benign": false,
+              "delay": 30,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "labuser guest ubuntu",
+                    "THREADS": "12"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "test02",
+          "split": "test",
+          "seed": 2026122809,
+          "kind": "base",
+          "first_attack": "port_scan",
+          "cont_after": "brute_force",
+          "attackers": [
+            "172.30.2.13",
+            "172.30.2.16",
+            "172.30.2.11"
+          ],
+          "benigns": [
+            "172.30.2.14",
+            "172.30.2.12",
+            "172.30.2.15"
+          ],
+          "ip_roles": {
+            "172.30.2.14": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.40",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.12": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.60",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.70",
+                    "FILES": "f1,f8,f64"
+                  }
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.60",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.70",
+                    "FILES": "f1,f8,f64"
+                  }
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "attacker",
+              "attack": "port_scan",
+              "cont_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "20-1800",
+                    "TIMING": "T3"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "attacker",
+              "attack": "http_flood",
+              "cont_benign": false,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "18",
+                    "PAR": "16",
+                    "FILE": "f8.bin"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "attacker",
+              "attack": "brute_force",
+              "cont_benign": true,
+              "delay": 16,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "labuser admin guest test ubuntu",
+                    "THREADS": "12"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "120",
+                    "RMIN": "0.40",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f1,f8,f64,f512"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "brute_force"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "test03",
+          "split": "test",
+          "seed": 2026122810,
+          "kind": "base",
+          "first_attack": "brute_force",
+          "cont_after": "http_flood",
+          "attackers": [
+            "172.30.2.13",
+            "172.30.2.14",
+            "172.30.2.12"
+          ],
+          "benigns": [
+            "172.30.2.15",
+            "172.30.2.16",
+            "172.30.2.11"
+          ],
+          "ip_roles": {
+            "172.30.2.15": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.60",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.30",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "benign",
+              "delay": 0,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "210",
+                    "RMIN": "0.40",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "attacker",
+              "attack": "brute_force",
+              "cont_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "admin postgres labuser guest",
+                    "THREADS": "16"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "attacker",
+              "attack": "http_flood",
+              "cont_benign": true,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "24",
+                    "PAR": "12",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "80",
+                    "RMIN": "0.60",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f1,f8,f64,f512"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "http_flood"
+                }
+              ]
+            },
+            "172.30.2.12": {
+              "role": "attacker",
+              "attack": "port_scan",
+              "cont_benign": false,
+              "delay": 20,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-900",
+                    "TIMING": "T4"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "D": {
+      "split": "evasion",
+      "kind": "evasion",
+      "sessions": [
+        {
+          "id": "evas01",
+          "split": "evasion",
+          "seed": 2026123700,
+          "kind": "evasion",
+          "attackers": [
+            "172.30.2.16",
+            "172.30.2.14"
+          ],
+          "benigns": [
+            "172.30.2.13",
+            "172.30.2.15",
+            "172.30.2.11"
+          ],
+          "ip_roles": {
+            "172.30.2.16": {
+              "role": "attacker",
+              "attack": "slow_scan",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "slow_scan",
+                  "params": {
+                    "PORTS": "1-220",
+                    "DELAY": "1200ms"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "attacker",
+              "attack": "slow_brute",
+              "delay": 5,
+              "activities": [
+                {
+                  "gen": "slow_brute",
+                  "params": {
+                    "N": "70",
+                    "WAIT": "2.5"
+                  }
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "260",
+                    "RMIN": "0.30",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "260",
+                    "RMIN": "0.50",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "260",
+                    "RMIN": "0.30",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "E": {
+      "split": "mixed",
+      "kind": "chain",
+      "sessions": [
+        {
+          "id": "ctrain01",
+          "split": "train",
+          "seed": 2026122811,
+          "kind": "chain",
+          "attackers": [
+            "172.30.2.12",
+            "172.30.2.11",
+            "172.30.2.14",
+            "172.30.2.13",
+            "172.30.2.16"
+          ],
+          "benigns": [
+            "172.30.2.15"
+          ],
+          "ip_roles": {
+            "172.30.2.12": {
+              "role": "attacker",
+              "chain": [
+                "benign",
+                "port_scan"
+              ],
+              "end_benign": false,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "40",
+                    "RMIN": "0.30",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                },
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1500",
+                    "TIMING": "T4"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "attacker",
+              "chain": [
+                "port_scan",
+                "http_flood"
+              ],
+              "end_benign": true,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1500",
+                    "TIMING": "T4"
+                  }
+                },
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "14",
+                    "PAR": "6",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "80",
+                    "RMIN": "0.30",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f1,f8,f64,f512"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "http_flood"
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "attacker",
+              "chain": [
+                "port_scan",
+                "brute_force"
+              ],
+              "end_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1500",
+                    "TIMING": "T4"
+                  }
+                },
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "admin oracle labuser guest",
+                    "THREADS": "16"
+                  }
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "attacker",
+              "chain": [
+                "http_flood",
+                "port_scan"
+              ],
+              "end_benign": false,
+              "delay": 6,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "12",
+                    "PAR": "6",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-2048",
+                    "TIMING": "T3"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "attacker",
+              "chain": [
+                "brute_force",
+                "http_flood"
+              ],
+              "end_benign": true,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "labuser root ubuntu test",
+                    "THREADS": "12"
+                  }
+                },
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "16",
+                    "PAR": "8",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "60",
+                    "RMIN": "0.60",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f8,f64,f512,f2048"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "http_flood"
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "benign",
+              "delay": 0,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "240",
+                    "RMIN": "0.40",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f1,f8,f64"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ctrain02",
+          "split": "train",
+          "seed": 2026122812,
+          "kind": "chain",
+          "attackers": [
+            "172.30.2.15",
+            "172.30.2.16",
+            "172.30.2.12",
+            "172.30.2.13",
+            "172.30.2.11"
+          ],
+          "benigns": [
+            "172.30.2.14"
+          ],
+          "ip_roles": {
+            "172.30.2.15": {
+              "role": "attacker",
+              "chain": [
+                "benign",
+                "port_scan"
+              ],
+              "end_benign": false,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "60",
+                    "RMIN": "0.60",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                },
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1500",
+                    "TIMING": "T3"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "attacker",
+              "chain": [
+                "port_scan",
+                "http_flood"
+              ],
+              "end_benign": true,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "20-1800",
+                    "TIMING": "T3"
+                  }
+                },
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "14",
+                    "PAR": "6",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "60",
+                    "RMIN": "0.60",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.70",
+                    "FILES": "f8,f64,f512,f2048"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "http_flood"
+                }
+              ]
+            },
+            "172.30.2.12": {
+              "role": "attacker",
+              "chain": [
+                "port_scan",
+                "brute_force"
+              ],
+              "end_benign": true,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-900",
+                    "TIMING": "T3"
+                  }
+                },
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "root ubuntu postgres",
+                    "THREADS": "8"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "60",
+                    "RMIN": "0.60",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f8,f64,f512,f2048"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "brute_force"
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "attacker",
+              "chain": [
+                "http_flood",
+                "port_scan"
+              ],
+              "end_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "12",
+                    "PAR": "6",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-2048",
+                    "TIMING": "T4"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "attacker",
+              "chain": [
+                "brute_force",
+                "http_flood"
+              ],
+              "end_benign": false,
+              "delay": 4,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "postgres root labuser",
+                    "THREADS": "8"
+                  }
+                },
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "14",
+                    "PAR": "6",
+                    "FILE": "f8.bin"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "240",
+                    "RMIN": "0.50",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f1,f8,f64,f512"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ctrain03",
+          "split": "train",
+          "seed": 2026122813,
+          "kind": "chain",
+          "attackers": [
+            "172.30.2.11",
+            "172.30.2.13",
+            "172.30.2.16",
+            "172.30.2.14",
+            "172.30.2.12"
+          ],
+          "benigns": [
+            "172.30.2.15"
+          ],
+          "ip_roles": {
+            "172.30.2.11": {
+              "role": "attacker",
+              "chain": [
+                "benign",
+                "port_scan"
+              ],
+              "end_benign": false,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "60",
+                    "RMIN": "0.40",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f1,f8,f64"
+                  }
+                },
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "20-1800",
+                    "TIMING": "T3"
+                  }
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "attacker",
+              "chain": [
+                "port_scan",
+                "http_flood"
+              ],
+              "end_benign": true,
+              "delay": 6,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-900",
+                    "TIMING": "T3"
+                  }
+                },
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "14",
+                    "PAR": "6",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "80",
+                    "RMIN": "0.50",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.70",
+                    "FILES": "f1,f8,f64,f512"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "http_flood"
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "attacker",
+              "chain": [
+                "port_scan",
+                "brute_force"
+              ],
+              "end_benign": false,
+              "delay": 6,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-2048",
+                    "TIMING": "T4"
+                  }
+                },
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "root guest ubuntu",
+                    "THREADS": "12"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "attacker",
+              "chain": [
+                "http_flood",
+                "port_scan"
+              ],
+              "end_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "12",
+                    "PAR": "6",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1500",
+                    "TIMING": "T4"
+                  }
+                }
+              ]
+            },
+            "172.30.2.12": {
+              "role": "attacker",
+              "chain": [
+                "brute_force",
+                "http_flood"
+              ],
+              "end_benign": true,
+              "delay": 4,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "oracle admin guest root",
+                    "THREADS": "8"
+                  }
+                },
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "12",
+                    "PAR": "8",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "80",
+                    "RMIN": "0.50",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f1,f8,f64,f512"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "http_flood"
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "benign",
+              "delay": 0,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "240",
+                    "RMIN": "0.30",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "cval01",
+          "split": "val",
+          "seed": 2026122814,
+          "kind": "chain",
+          "attackers": [
+            "172.30.2.13",
+            "172.30.2.16",
+            "172.30.2.15",
+            "172.30.2.12",
+            "172.30.2.14"
+          ],
+          "benigns": [
+            "172.30.2.11"
+          ],
+          "ip_roles": {
+            "172.30.2.13": {
+              "role": "attacker",
+              "chain": [
+                "benign",
+                "port_scan"
+              ],
+              "end_benign": false,
+              "delay": 4,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "40",
+                    "RMIN": "0.30",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f1,f8,f64"
+                  }
+                },
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1500",
+                    "TIMING": "T3"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "attacker",
+              "chain": [
+                "port_scan",
+                "http_flood"
+              ],
+              "end_benign": true,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-900",
+                    "TIMING": "T4"
+                  }
+                },
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "16",
+                    "PAR": "8",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "60",
+                    "RMIN": "0.30",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.60",
+                    "FILES": "f8,f64,f512,f2048"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "http_flood"
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "attacker",
+              "chain": [
+                "port_scan",
+                "brute_force"
+              ],
+              "end_benign": true,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "20-1800",
+                    "TIMING": "T4"
+                  }
+                },
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "ubuntu oracle guest root",
+                    "THREADS": "12"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "60",
+                    "RMIN": "0.40",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f1,f8,f64"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "brute_force"
+                }
+              ]
+            },
+            "172.30.2.12": {
+              "role": "attacker",
+              "chain": [
+                "http_flood",
+                "port_scan"
+              ],
+              "end_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "16",
+                    "PAR": "8",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1024",
+                    "TIMING": "T4"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "attacker",
+              "chain": [
+                "brute_force",
+                "http_flood"
+              ],
+              "end_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "test guest labuser root",
+                    "THREADS": "16"
+                  }
+                },
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "14",
+                    "PAR": "6",
+                    "FILE": "f64.bin"
+                  }
+                }
+              ]
+            },
+            "172.30.2.11": {
+              "role": "benign",
+              "delay": 1,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "240",
+                    "RMIN": "0.50",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.75",
+                    "FILES": "f1,f8,f64"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ctest01",
+          "split": "test",
+          "seed": 2026122815,
+          "kind": "chain",
+          "attackers": [
+            "172.30.2.11",
+            "172.30.2.14",
+            "172.30.2.16",
+            "172.30.2.13",
+            "172.30.2.15"
+          ],
+          "benigns": [
+            "172.30.2.12"
+          ],
+          "ip_roles": {
+            "172.30.2.11": {
+              "role": "attacker",
+              "chain": [
+                "benign",
+                "port_scan"
+              ],
+              "end_benign": false,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "40",
+                    "RMIN": "0.50",
+                    "RMAX": "1.80",
+                    "HTTP_PROB": "0.70",
+                    "FILES": "f1,f8,f64"
+                  }
+                },
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "20-1800",
+                    "TIMING": "T4"
+                  }
+                }
+              ]
+            },
+            "172.30.2.14": {
+              "role": "attacker",
+              "chain": [
+                "port_scan",
+                "http_flood"
+              ],
+              "end_benign": false,
+              "delay": 4,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-2048",
+                    "TIMING": "T4"
+                  }
+                },
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "14",
+                    "PAR": "6",
+                    "FILE": "f64.bin"
+                  }
+                }
+              ]
+            },
+            "172.30.2.16": {
+              "role": "attacker",
+              "chain": [
+                "port_scan",
+                "brute_force"
+              ],
+              "end_benign": true,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1500",
+                    "TIMING": "T3"
+                  }
+                },
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "test root oracle",
+                    "THREADS": "8"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "60",
+                    "RMIN": "0.50",
+                    "RMAX": "1.20",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f1,f8,f64"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "brute_force"
+                }
+              ]
+            },
+            "172.30.2.13": {
+              "role": "attacker",
+              "chain": [
+                "http_flood",
+                "port_scan"
+              ],
+              "end_benign": true,
+              "delay": 8,
+              "activities": [
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "12",
+                    "PAR": "8",
+                    "FILE": "f64.bin"
+                  }
+                },
+                {
+                  "gen": "port_scan",
+                  "params": {
+                    "PORTS": "1-1500",
+                    "TIMING": "T4"
+                  }
+                },
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "80",
+                    "RMIN": "0.60",
+                    "RMAX": "1.50",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f1,f8,f64,f512"
+                  },
+                  "note": "benign_sesudah_serangan_IP_sama",
+                  "after": "port_scan"
+                }
+              ]
+            },
+            "172.30.2.15": {
+              "role": "attacker",
+              "chain": [
+                "brute_force",
+                "http_flood"
+              ],
+              "end_benign": false,
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "brute_force",
+                  "params": {
+                    "ACCOUNTS": "labuser admin postgres ubuntu",
+                    "THREADS": "16"
+                  }
+                },
+                {
+                  "gen": "http_flood",
+                  "params": {
+                    "DUR": "14",
+                    "PAR": "6",
+                    "FILE": "f8.bin"
+                  }
+                }
+              ]
+            },
+            "172.30.2.12": {
+              "role": "benign",
+              "delay": 2,
+              "activities": [
+                {
+                  "gen": "benign",
+                  "params": {
+                    "DUR": "240",
+                    "RMIN": "0.30",
+                    "RMAX": "1.00",
+                    "HTTP_PROB": "0.85",
+                    "FILES": "f8,f64,f512,f2048"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

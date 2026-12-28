@@ -1,0 +1,13 @@
+enforcer siap, memantau antrean berkas
+block 172.30.2.15 rc=0
+aktif sesudah blokir (harus 1): 1
+aktif sesudah TTL (harus 0): 0
+block 172.30.2.15 rc=0
+blokir ulang alamat sama (harus 1): 1
+unblock 172.30.2.15 rc=0
+sesudah rollback (harus 0): 0
+{"t": 1798448745.600436, "event": "block", "ip": "172.30.2.15", "alert_id": "a1", "rc": 0, "err": "", "latency_s": -0.0}
+{"t": 1798448745.6006212, "event": "rejected", "ip": "172.30.0.10", "op": "block"}
+{"t": 1798448748.635236, "event": "expired", "ip": "172.30.2.15", "alert_id": "a1", "rc": 0, "err": ""}
+{"t": 1798448749.654127, "event": "block", "ip": "172.30.2.15", "alert_id": "a3", "rc": 0, "err": "", "latency_s": -0.0}
+{"t": 1798448751.1261315, "event": "unblock", "ip": "172.30.2.15", "alert_id": "a3", "rc": 0, "err": "", "latency_s": -0.0}

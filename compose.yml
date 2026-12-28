@@ -1,0 +1,71 @@
+# Lapisan 1, 2, 3, 5 dan lab serangan. SIEM (lapisan 4) ada di compose.siem.yml.
+name: aisoc
+networks:
+  lab:            # terisolasi, tidak punya rute ke internet
+    internal: true
+    ipam: {config: [{subnet: 172.30.0.0/16}]}
+  control:        # jalur kendali SOC, juga tertutup dari internet
+    internal: true
+volumes:
+  eve:
+  state:
+x-app: &app
+  build: {context: ., dockerfile: docker/Dockerfile, target: app}
+  image: aisoc-app
+  env_file: .env
+  networks: [control]
+  volumes: ["./:/app:ro", "eve:/eve:ro", "state:/state"]
+services:
+  target:         # korban, hanya di jaringan lab supaya eth0 pasti antarmuka lab.
+    build: {context: ., dockerfile: docker/Dockerfile, target: target}
+    env_file: .env
+    networks: {lab: {ipv4_address: 172.30.0.10}}
+    mem_limit: 200m
+  sensor:         # berbagi jaringan dengan target supaya melihat semua paketnya
+    build: {context: ., dockerfile: docker/Dockerfile, target: sensor}
+    network_mode: "service:target"
+    cap_add: [NET_ADMIN, NET_RAW, SYS_NICE]
+    volumes: ["./sensor/suricata.yaml:/etc/suricata/lab.yaml:ro", "eve:/eve"]
+    command: ["suricata", "-c", "/etc/suricata/lab.yaml", "--af-packet=eth0", "-k", "none"]
+    mem_limit: 500m
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "100mb", "--save", ""]
+    networks: [control]
+  inference:
+    <<: *app
+    command: ["uvicorn", "inference.app:app", "--host", "0.0.0.0", "--port", "8000", "--log-level", "warning"]
+    mem_limit: 350m
+  ingest:
+    <<: *app
+    command: ["python", "pipeline/ingest.py"]
+    depends_on: [redis, sensor]
+  correlator:
+    <<: *app
+    command: ["python", "pipeline/correlate.py"]
+    depends_on: [redis, inference, soar]
+  soar:
+    <<: *app
+    command: ["uvicorn", "soar.app:app", "--host", "0.0.0.0", "--port", "8100", "--log-level", "warning"]
+    ports: ["127.0.0.1:8100:8100"]
+  enforcer:       # satu-satunya kontainer yang boleh mengubah firewall target
+    image: aisoc-app
+    build: {context: ., dockerfile: docker/Dockerfile, target: app}
+    env_file: .env
+    volumes: ["./:/app:ro", "state:/state"]
+    network_mode: "service:target"
+    cap_add: [NET_ADMIN]
+    command: ["python", "soar/enforcer.py"]
+    depends_on: [redis, target]
+  collector:      # hanya untuk fase pengumpulan data latih, menulis flow berlabel
+    <<: *app
+    command: ["python", "pipeline/collect.py"]
+    depends_on: [redis, ingest]
+  attacker:       # penghasil lalu lintas uji, di dalam jaringan lab terisolasi
+    build: {context: ., dockerfile: docker/Dockerfile, target: traffic}
+    env_file: .env
+    networks: {lab: {ipv4_address: 172.30.2.10}}
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes: ["./lab:/lab:ro"]
+    mem_limit: 300m
+    command: ["sleep", "infinity"]

@@ -1,0 +1,51 @@
+{
+  "@timestamp": "2026-12-28T03:40:07.469+00:00",
+  "alert_id": "bc74c563d9f447f3",
+  "src_pseudo": "src-9ac61fce7723",
+  "dest_port": 23,
+  "proto": "TCP",
+  "app_proto": null,
+  "threat_score": 0.9996,
+  "classification": "port_scan",
+  "model_version": "v2",
+  "inference_ms": 2.141,
+  "pipeline_ms": 6.07,
+  "alerts_60s": 8584,
+  "top_features": [
+    {
+      "name": "spkts",
+      "value": 1.0,
+      "shap": 3.2878
+    },
+    {
+      "name": "dpkts",
+      "value": 1.0,
+      "shap": 0.6758
+    },
+    {
+      "name": "sbytes",
+      "value": 74.0,
+      "shap": 0.2964
+    },
+    {
+      "name": "same_port_600s",
+      "value": 0.0002,
+      "shap": 0.038
+    },
+    {
+      "name": "dbytes",
+      "value": 54.0,
+      "shap": 0.0
+    }
+  ],
+  "mitre": {
+    "tactic_id": "TA0007",
+    "tactic": "Discovery",
+    "technique_id": "T1046",
+    "technique": "Network Service Discovery"
+  },
+  "response": {
+    "action": "would_block",
+    "mode": "monitor"
+  }
+}

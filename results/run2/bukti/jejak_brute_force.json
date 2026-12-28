@@ -1,0 +1,111 @@
+{
+  "flow_suricata": {
+    "timestamp": "2026-12-28T08:29:48.586651+0000",
+    "flow_id": 258419158438795,
+    "in_iface": "eth0",
+    "event_type": "flow",
+    "src_ip": "172.30.2.15",
+    "src_port": 51888,
+    "dest_ip": "172.30.0.10",
+    "dest_port": 22,
+    "proto": "TCP",
+    "app_proto": "ssh",
+    "flow": {
+      "pkts_toserver": 17,
+      "pkts_toclient": 22,
+      "bytes_toserver": 2737,
+      "bytes_toclient": 3465,
+      "start": "2026-12-28T08:29:28.256775+0000",
+      "end": "2026-12-28T08:29:43.155862+0000",
+      "age": 15,
+      "state": "closed",
+      "reason": "timeout",
+      "alerted": false
+    },
+    "tcp": {
+      "tcp_flags": "1b",
+      "tcp_flags_ts": "1b",
+      "tcp_flags_tc": "1b",
+      "syn": true,
+      "fin": true,
+      "psh": true,
+      "ack": true,
+      "state": "closed",
+      "ts_max_regions": 1,
+      "tc_max_regions": 1
+    }
+  },
+  "alert": {
+    "@timestamp": "2026-12-28T08:29:48.630+00:00",
+    "alert_id": "504bf96dd9b94a02",
+    "src_pseudo": "src-2f92dae82f3c",
+    "dest_port": 22,
+    "proto": "TCP",
+    "app_proto": "ssh",
+    "threat_score": 0.9999,
+    "classification": "brute_force",
+    "model_version": "run2",
+    "inference_ms": 0.855,
+    "batch_infer_ms": 1.709,
+    "batch_size": 2,
+    "pipeline_ms": 21.06,
+    "alerts_60s": 3,
+    "top_features": [
+      {
+        "name": "dur",
+        "value": 14.8991,
+        "shap": 4.02
+      },
+      {
+        "name": "smean",
+        "value": 161.0,
+        "shap": 1.3413
+      },
+      {
+        "name": "svc_ssh",
+        "value": 1.0,
+        "shap": 0.1581
+      },
+      {
+        "name": "byte_ratio",
+        "value": 0.4413,
+        "shap": 0.1382
+      },
+      {
+        "name": "spkts",
+        "value": 17.0,
+        "shap": -0.0616
+      }
+    ],
+    "mitre": {
+      "tactic_id": "TA0006",
+      "tactic": "Credential Access",
+      "technique_id": "T1110.001",
+      "technique": "Password Guessing"
+    },
+    "response": {
+      "action": "block",
+      "mode": "enforce"
+    }
+  },
+  "keputusan_soar": {
+    "t": 1798446588.6320074,
+    "event": "decision",
+    "alert_id": "504bf96dd9b94a02",
+    "src": "src-2f92dae82f3c",
+    "cls": "brute_force",
+    "score": 0.9999,
+    "alerts_60s": 3,
+    "action": "block",
+    "by": "playbook"
+  },
+  "penegakan": {
+    "t": 1798446588.7776191,
+    "event": "block",
+    "ip": "172.30.2.15",
+    "alert_id": "504bf96dd9b94a02",
+    "rc": 0,
+    "err": "",
+    "latency_s": 0.146
+  }
+}

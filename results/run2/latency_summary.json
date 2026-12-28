@@ -1,0 +1,74 @@
+{
+  "off": {
+    "flow": 26965,
+    "pipeline_ms": {
+      "n": 26965,
+      "median": 72682.51,
+      "p95": 99206.07,
+      "maks": 101841.79,
+      "rata2": 65730.043
+    },
+    "inferensi_per_flow_ms": {
+      "n": 26965,
+      "median": 1.92,
+      "p95": 3.187,
+      "maks": 170.248,
+      "rata2": 2.113
+    },
+    "inferensi_per_batch_ms": {
+      "n": 26965,
+      "median": 1.92,
+      "p95": 3.187,
+      "maks": 170.248,
+      "rata2": 2.113
+    },
+    "batch_size": {
+      "n": 26965,
+      "median": 1,
+      "p95": 1,
+      "maks": 1,
+      "rata2": 1
+    },
+    "throughput_flow_per_s": 151.2,
+    "flows_in_stream": 26965,
+    "scored": 26965,
+    "queue_remaining": 0,
+    "beban": "2x http_flood(DUR60) + port_scan(1-2048,T4) + benign(DUR70), identik off/on"
+  },
+  "on": {
+    "flow": 26854,
+    "pipeline_ms": {
+      "n": 26854,
+      "median": 13018.52,
+      "p95": 21326.17,
+      "maks": 22684.31,
+      "rata2": 12563.036
+    },
+    "inferensi_per_flow_ms": {
+      "n": 26854,
+      "median": 0.018,
+      "p95": 0.045,
+      "maks": 67.318,
+      "rata2": 0.026
+    },
+    "inferensi_per_batch_ms": {
+      "n": 26854,
+      "median": 3.499,
+      "p95": 9.038,
+      "maks": 67.318,
+      "rata2": 4.186
+    },
+    "batch_size": {
+      "n": 26854,
+      "median": 200.0,
+      "p95": 200,
+      "maks": 200,
+      "rata2": 198.544
+    },
+    "throughput_flow_per_s": 339.9,
+    "flows_in_stream": 26854,
+    "scored": 26854,
+    "queue_remaining": 0,
+    "beban": "2x http_flood(DUR60) + port_scan(1-2048,T4) + benign(DUR70), identik off/on"
+  }
+}

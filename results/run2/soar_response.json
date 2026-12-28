@@ -1,0 +1,451 @@
+{
+  "per_kelas": {
+    "port_scan": {
+      "n_rep": 10,
+      "jumlah_blokir_sukses": 10,
+      "mttd_s": {
+        "median": 2.016,
+        "min": 1.499,
+        "max": 2.465,
+        "n": 10
+      },
+      "mttr_s": {
+        "median": 0.134,
+        "min": 0.038,
+        "max": 0.196,
+        "n": 10
+      },
+      "jeda_penerbitan_suricata_s": {
+        "median": 3.979,
+        "min": 3.41,
+        "max": 5.323,
+        "n": 10
+      },
+      "durasi_serangan_s": {
+        "median": 0.038,
+        "min": 0.032,
+        "max": 0.078,
+        "n": 10
+      },
+      "waktu_blokir_sejak_awal_serangan_s": {
+        "median": 2.151,
+        "min": 1.572,
+        "max": 2.615,
+        "n": 10
+      },
+      "n_serangan_selesai_sebelum_blok": 10,
+      "reps": [
+        {
+          "rep": 1,
+          "kelas": "port_scan",
+          "ip": "172.30.2.11",
+          "n_flow": 1024,
+          "n_alert": 1024,
+          "mttd_s": 1.695,
+          "mttr_s": 0.146,
+          "suricata_publish_lag_median_s": 4.493,
+          "durasi_serangan_s": 0.063,
+          "waktu_blokir_sejak_awal_serangan_s": 1.841,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.084
+        },
+        {
+          "rep": 2,
+          "kelas": "port_scan",
+          "ip": "172.30.2.12",
+          "n_flow": 1024,
+          "n_alert": 1024,
+          "mttd_s": 1.821,
+          "mttr_s": 0.054,
+          "suricata_publish_lag_median_s": 3.728,
+          "durasi_serangan_s": 0.057,
+          "waktu_blokir_sejak_awal_serangan_s": 1.876,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.015
+        },
+        {
+          "rep": 3,
+          "kelas": "port_scan",
+          "ip": "172.30.2.13",
+          "n_flow": 1024,
+          "n_alert": 1024,
+          "mttd_s": 2.009,
+          "mttr_s": 0.196,
+          "suricata_publish_lag_median_s": 3.89,
+          "durasi_serangan_s": 0.032,
+          "waktu_blokir_sejak_awal_serangan_s": 2.205,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.172
+        },
+        {
+          "rep": 4,
+          "kelas": "port_scan",
+          "ip": "172.30.2.14",
+          "n_flow": 1024,
+          "n_alert": 1024,
+          "mttd_s": 2.439,
+          "mttr_s": 0.176,
+          "suricata_publish_lag_median_s": 4.316,
+          "durasi_serangan_s": 0.038,
+          "waktu_blokir_sejak_awal_serangan_s": 2.615,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.139
+        },
+        {
+          "rep": 5,
+          "kelas": "port_scan",
+          "ip": "172.30.2.15",
+          "n_flow": 1024,
+          "n_alert": 1024,
+          "mttd_s": 2.084,
+          "mttr_s": 0.074,
+          "suricata_publish_lag_median_s": 3.979,
+          "durasi_serangan_s": 0.068,
+          "waktu_blokir_sejak_awal_serangan_s": 2.158,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.048
+        },
+        {
+          "rep": 6,
+          "kelas": "port_scan",
+          "ip": "172.30.2.16",
+          "n_flow": 1024,
+          "n_alert": 1024,
+          "mttd_s": 2.023,
+          "mttr_s": 0.121,
+          "suricata_publish_lag_median_s": 3.963,
+          "durasi_serangan_s": 0.032,
+          "waktu_blokir_sejak_awal_serangan_s": 2.145,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.096
+        },
+        {
+          "rep": 7,
+          "kelas": "port_scan",
+          "ip": "172.30.2.11",
+          "n_flow": 1024,
+          "n_alert": 1024,
+          "mttd_s": 2.465,
+          "mttr_s": 0.149,
+          "suricata_publish_lag_median_s": 5.323,
+          "durasi_serangan_s": 0.032,
+          "waktu_blokir_sejak_awal_serangan_s": 2.615,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.109
+        },
+        {
+          "rep": 8,
+          "kelas": "port_scan",
+          "ip": "172.30.2.12",
+          "n_flow": 1024,
+          "n_alert": 1024,
+          "mttd_s": 1.499,
+          "mttr_s": 0.073,
+          "suricata_publish_lag_median_s": 3.41,
+          "durasi_serangan_s": 0.078,
+          "waktu_blokir_sejak_awal_serangan_s": 1.572,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.055
+        },
+        {
+          "rep": 9,
+          "kelas": "port_scan",
+          "ip": "172.30.2.13",
+          "n_flow": 1024,
+          "n_alert": 1024,
+          "mttd_s": 2.046,
+          "mttr_s": 0.165,
+          "suricata_publish_lag_median_s": 3.979,
+          "durasi_serangan_s": 0.038,
+          "waktu_blokir_sejak_awal_serangan_s": 2.211,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.14
+        },
+        {
+          "rep": 10,
+          "kelas": "port_scan",
+          "ip": "172.30.2.14",
+          "n_flow": 1024,
+          "n_alert": 1024,
+          "mttd_s": 2.003,
+          "mttr_s": 0.038,
+          "suricata_publish_lag_median_s": 4.913,
+          "durasi_serangan_s": 0.032,
+          "waktu_blokir_sejak_awal_serangan_s": 2.04,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.012
+        }
+      ]
+    },
+    "brute_force": {
+      "n_rep": 5,
+      "jumlah_blokir_sukses": 5,
+      "mttd_s": {
+        "median": 4.984,
+        "min": 3.557,
+        "max": 6.504,
+        "n": 5
+      },
+      "mttr_s": {
+        "median": 14.966,
+        "min": 13.833,
+        "max": 16.965,
+        "n": 5
+      },
+      "jeda_penerbitan_suricata_s": {
+        "median": 21.317,
+        "min": 20.374,
+        "max": 21.965,
+        "n": 5
+      },
+      "durasi_serangan_s": {
+        "median": 18.288,
+        "min": 18.232,
+        "max": 18.551,
+        "n": 5
+      },
+      "waktu_blokir_sejak_awal_serangan_s": {
+        "median": 20.365,
+        "min": 19.884,
+        "max": 20.833,
+        "n": 5
+      },
+      "n_serangan_selesai_sebelum_blok": 5,
+      "reps": [
+        {
+          "rep": 1,
+          "kelas": "brute_force",
+          "ip": "172.30.2.15",
+          "n_flow": 13,
+          "n_alert": 13,
+          "mttd_s": 5.867,
+          "mttr_s": 14.966,
+          "suricata_publish_lag_median_s": 21.317,
+          "durasi_serangan_s": 18.288,
+          "waktu_blokir_sejak_awal_serangan_s": 20.833,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.146
+        },
+        {
+          "rep": 2,
+          "kelas": "brute_force",
+          "ip": "172.30.2.16",
+          "n_flow": 13,
+          "n_alert": 13,
+          "mttd_s": 4.984,
+          "mttr_s": 14.901,
+          "suricata_publish_lag_median_s": 20.374,
+          "durasi_serangan_s": 18.325,
+          "waktu_blokir_sejak_awal_serangan_s": 19.884,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.145
+        },
+        {
+          "rep": 3,
+          "kelas": "brute_force",
+          "ip": "172.30.2.11",
+          "n_flow": 13,
+          "n_alert": 13,
+          "mttd_s": 3.557,
+          "mttr_s": 16.965,
+          "suricata_publish_lag_median_s": 21.965,
+          "durasi_serangan_s": 18.271,
+          "waktu_blokir_sejak_awal_serangan_s": 20.522,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.194
+        },
+        {
+          "rep": 4,
+          "kelas": "brute_force",
+          "ip": "172.30.2.12",
+          "n_flow": 13,
+          "n_alert": 13,
+          "mttd_s": 6.504,
+          "mttr_s": 13.833,
+          "suricata_publish_lag_median_s": 20.955,
+          "durasi_serangan_s": 18.232,
+          "waktu_blokir_sejak_awal_serangan_s": 20.337,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.018
+        },
+        {
+          "rep": 5,
+          "kelas": "brute_force",
+          "ip": "172.30.2.13",
+          "n_flow": 13,
+          "n_alert": 13,
+          "mttd_s": 4.598,
+          "mttr_s": 15.768,
+          "suricata_publish_lag_median_s": 21.775,
+          "durasi_serangan_s": 18.551,
+          "waktu_blokir_sejak_awal_serangan_s": 20.365,
+          "serangan_selesai_sebelum_blok": true,
+          "blocked": true,
+          "enforce_latency_s": 0.042
+        }
+      ]
+    },
+    "http_flood": {
+      "n_rep": 5,
+      "jumlah_blokir_sukses": 5,
+      "mttd_s": {
+        "median": 2.035,
+        "min": 1.653,
+        "max": 2.355,
+        "n": 5
+      },
+      "mttr_s": {
+        "median": 0.22,
+        "min": 0.188,
+        "max": 0.277,
+        "n": 5
+      },
+      "jeda_penerbitan_suricata_s": {
+        "median": 4.258,
+        "min": 4.092,
+        "max": 4.748,
+        "n": 5
+      },
+      "durasi_serangan_s": {
+        "median": 37.932,
+        "min": 37.363,
+        "max": 38.152,
+        "n": 5
+      },
+      "waktu_blokir_sejak_awal_serangan_s": {
+        "median": 2.252,
+        "min": 1.858,
+        "max": 2.575,
+        "n": 5
+      },
+      "n_serangan_selesai_sebelum_blok": 0,
+      "reps": [
+        {
+          "rep": 1,
+          "kelas": "http_flood",
+          "ip": "172.30.2.14",
+          "n_flow": 959,
+          "n_alert": 959,
+          "mttd_s": 2.355,
+          "mttr_s": 0.22,
+          "suricata_publish_lag_median_s": 4.748,
+          "durasi_serangan_s": 38.152,
+          "waktu_blokir_sejak_awal_serangan_s": 2.575,
+          "serangan_selesai_sebelum_blok": false,
+          "blocked": true,
+          "enforce_latency_s": 0.21
+        },
+        {
+          "rep": 2,
+          "kelas": "http_flood",
+          "ip": "172.30.2.15",
+          "n_flow": 925,
+          "n_alert": 925,
+          "mttd_s": 2.018,
+          "mttr_s": 0.234,
+          "suricata_publish_lag_median_s": 4.652,
+          "durasi_serangan_s": 37.932,
+          "waktu_blokir_sejak_awal_serangan_s": 2.252,
+          "serangan_selesai_sebelum_blok": false,
+          "blocked": true,
+          "enforce_latency_s": 0.155
+        },
+        {
+          "rep": 3,
+          "kelas": "http_flood",
+          "ip": "172.30.2.16",
+          "n_flow": 678,
+          "n_alert": 678,
+          "mttd_s": 1.653,
+          "mttr_s": 0.205,
+          "suricata_publish_lag_median_s": 4.257,
+          "durasi_serangan_s": 37.363,
+          "waktu_blokir_sejak_awal_serangan_s": 1.858,
+          "serangan_selesai_sebelum_blok": false,
+          "blocked": true,
+          "enforce_latency_s": 0.159
+        },
+        {
+          "rep": 4,
+          "kelas": "http_flood",
+          "ip": "172.30.2.11",
+          "n_flow": 1115,
+          "n_alert": 1115,
+          "mttd_s": 2.214,
+          "mttr_s": 0.277,
+          "suricata_publish_lag_median_s": 4.258,
+          "durasi_serangan_s": 38.121,
+          "waktu_blokir_sejak_awal_serangan_s": 2.491,
+          "serangan_selesai_sebelum_blok": false,
+          "blocked": true,
+          "enforce_latency_s": 0.201
+        },
+        {
+          "rep": 5,
+          "kelas": "http_flood",
+          "ip": "172.30.2.12",
+          "n_flow": 1024,
+          "n_alert": 1024,
+          "mttd_s": 2.035,
+          "mttr_s": 0.188,
+          "suricata_publish_lag_median_s": 4.092,
+          "durasi_serangan_s": 37.719,
+          "waktu_blokir_sejak_awal_serangan_s": 2.223,
+          "serangan_selesai_sebelum_blok": false,
+          "blocked": true,
+          "enforce_latency_s": 0.119
+        }
+      ]
+    }
+  },
+  "total_blokir_sukses": 20,
+  "total_rep": 20,
+  "mttd_s_definisi": "flow.start serangan pertama -> alert pertama (waktu deteksi)",
+  "mttr_s_definisi": "alert pertama -> aturan iptables aktif di enforcer; ini waktu RESPONS OTOMATIS di lab, BELUM mencakup pemulihan layanan",
+  "catatan_per_kelas": "durasi_serangan_s, waktu_blokir_sejak_awal_serangan_s dan n_serangan_selesai_sebelum_blok memperlihatkan apakah blok menghentikan serangan atau hanya mencegah aktivitas lanjutan dari IP tsb",
+  "whitelist": {
+    "hasil": "{\"action\":\"suppressed_whitelist\",\"mode\":\"enforce\"}",
+    "catatan": "serangan dari IP whitelist harus suppressed_whitelist"
+  },
+  "eskalasi_alerts60s_kurang": "{\"action\":\"escalate\",\"mode\":\"enforce\"}",
+  "eskalasi_rate_limit": [
+    "{\"action\":\"block\",\"mode\":\"enforce\"}",
+    "{\"action\":\"block\",\"mode\":\"enforce\"}",
+    "{\"action\":\"block\",\"mode\":\"enforce\"}",
+    "{\"action\":\"block\",\"mode\":\"enforce\"}",
+    "{\"action\":\"block\",\"mode\":\"enforce\"}",
+    "{\"action\":\"block\",\"mode\":\"enforce\"}",
+    "{\"action\":\"escalate\",\"mode\":\"enforce\"}",
+    "{\"action\":\"escalate\",\"mode\":\"enforce\"}"
+  ],
+  "persetujuan_analis (skrip)": "{\"action\":\"block\"}",
+  "rollback (skrip)": "{\"action\":\"unblock\"}",
+  "iptables_setelah_10x": [
+    "-P INPUT ACCEPT",
+    "-A INPUT -s 172.30.2.12/32 -j DROP"
+  ],
+  "iptables_setelah_rollback": [
+    "-P INPUT ACCEPT",
+    "-A INPUT -s 172.30.3.25/32 -j DROP",
+    "-A INPUT -s 172.30.3.24/32 -j DROP",
+    "-A INPUT -s 172.30.3.23/32 -j DROP",
+    "-A INPUT -s 172.30.3.22/32 -j DROP",
+    "-A INPUT -s 172.30.3.21/32 -j DROP",
+    "-A INPUT -s 172.30.3.20/32 -j DROP"
+  ],
+  "catatan_persetujuan": "Persetujuan & rollback dijalankan oleh SKRIP uji, bukan analis manusia."
+}

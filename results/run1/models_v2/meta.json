@@ -1,0 +1,36 @@
+{
+  "version": "v2",
+  "features": [
+    "dur",
+    "spkts",
+    "dpkts",
+    "sbytes",
+    "dbytes",
+    "smean",
+    "dmean",
+    "byte_ratio",
+    "no_reply",
+    "is_tcp",
+    "is_udp",
+    "svc_http",
+    "svc_ssh",
+    "svc_dns",
+    "flows_60s",
+    "ports_60s",
+    "same_port_60s",
+    "small_ratio_60s",
+    "ssh_flows_60s",
+    "flows_600s",
+    "ports_600s",
+    "same_port_600s",
+    "small_ratio_600s",
+    "ssh_flows_600s"
+  ],
+  "classes": [
+    "benign",
+    "port_scan",
+    "brute_force",
+    "http_flood"
+  ],
+  "threshold": 0.0071
+}

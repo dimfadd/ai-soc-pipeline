@@ -1,0 +1,9 @@
+{
+  "flag": "on",
+  "score_batch": "1",
+  "flows_in_stream": 26854,
+  "scored": 26854,
+  "queue_remaining": 0,
+  "throughput_flow_per_s": 339.9,
+  "beban": "2x http_flood(DUR60) + port_scan(1-2048,T4) + benign(DUR70), identik off/on"
+}

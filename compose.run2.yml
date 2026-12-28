@@ -1,0 +1,21 @@
+# Override run2: enam kontainer generator lalu lintas, masing-masing satu IP lab
+# tersendiri. Dengan satu IP per kontainer, sumber tiap flow otomatis benar tanpa
+# perlu mengikat alamat sumber per-tool. Peran (benign atau jenis serangan) ditetapkan
+# per sesi oleh orkestrator; IP yang sama bisa benign di satu sesi dan menyerang di
+# sesi lain (dan sebaliknya), seperti diminta rancangan.
+name: aisoc
+x-gen: &gen
+  build: {context: ., dockerfile: docker/Dockerfile, target: traffic}
+  image: aisoc-attacker
+  env_file: .env
+  cap_add: [NET_ADMIN, NET_RAW]
+  volumes: ["./lab:/lab:ro"]
+  mem_limit: 220m
+  command: ["sleep", "infinity"]
+services:
+  g1: {<<: *gen, networks: {lab: {ipv4_address: 172.30.2.11}}}
+  g2: {<<: *gen, networks: {lab: {ipv4_address: 172.30.2.12}}}
+  g3: {<<: *gen, networks: {lab: {ipv4_address: 172.30.2.13}}}
+  g4: {<<: *gen, networks: {lab: {ipv4_address: 172.30.2.14}}}
+  g5: {<<: *gen, networks: {lab: {ipv4_address: 172.30.2.15}}}
+  g6: {<<: *gen, networks: {lab: {ipv4_address: 172.30.2.16}}}

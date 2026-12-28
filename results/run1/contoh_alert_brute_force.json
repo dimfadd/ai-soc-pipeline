@@ -1,0 +1,51 @@
+{
+  "@timestamp": "2026-12-28T03:35:12.396+00:00",
+  "alert_id": "4649ae990ca44a04",
+  "src_pseudo": "src-9ac61fce7723",
+  "dest_port": 22,
+  "proto": "TCP",
+  "app_proto": "ssh",
+  "threat_score": 0.9999,
+  "classification": "brute_force",
+  "model_version": "v2",
+  "inference_ms": 2.295,
+  "pipeline_ms": 10.09,
+  "alerts_60s": 82,
+  "top_features": [
+    {
+      "name": "dur",
+      "value": 9.3299,
+      "shap": 3.3385
+    },
+    {
+      "name": "smean",
+      "value": 162.7857,
+      "shap": 1.0743
+    },
+    {
+      "name": "same_port_60s",
+      "value": 1.0,
+      "shap": 0.3223
+    },
+    {
+      "name": "svc_ssh",
+      "value": 1.0,
+      "shap": 0.2851
+    },
+    {
+      "name": "ports_60s",
+      "value": 1.0,
+      "shap": 0.0659
+    }
+  ],
+  "mitre": {
+    "tactic_id": "TA0006",
+    "tactic": "Credential Access",
+    "technique_id": "T1110.001",
+    "technique": "Password Guessing"
+  },
+  "response": {
+    "action": "would_block",
+    "mode": "monitor"
+  }
+}

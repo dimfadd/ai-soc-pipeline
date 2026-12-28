@@ -1,0 +1,40 @@
+{
+  "fpr_target": 0.05,
+  "seed": 42,
+  "kandidat": {
+    "xgb_flow": {
+      "features": "flow",
+      "n_feat": 14,
+      "threshold": 0.00047,
+      "val_macro_f1": 0.9915,
+      "val_fpr": 0.0546,
+      "val_recall_attack": 1.0
+    },
+    "xgb_v1": {
+      "features": "v1",
+      "n_feat": 19,
+      "threshold": 0.0007,
+      "val_macro_f1": 0.991,
+      "val_fpr": 0.0502,
+      "val_recall_attack": 1.0
+    },
+    "xgb_v2": {
+      "features": "v2",
+      "n_feat": 24,
+      "threshold": 0.00053,
+      "val_macro_f1": 0.9912,
+      "val_fpr": 0.0502,
+      "val_recall_attack": 1.0
+    },
+    "base_lr": {
+      "features": "v2",
+      "model": "logreg",
+      "threshold": 0.36522,
+      "val_macro_f1": 0.9698,
+      "val_fpr": 0.0502,
+      "val_recall_attack": 0.9902
+    }
+  },
+  "terpilih": "xgb_flow",
+  "catatan": "Model & threshold dipilih hanya dari validasi; data uji tidak disentuh di sini."
+}

@@ -1,0 +1,1490 @@
+{
+  "model": {
+    "version": "run2",
+    "selected": "xgb_flow",
+    "features": [
+      "dur",
+      "spkts",
+      "dpkts",
+      "sbytes",
+      "dbytes",
+      "smean",
+      "dmean",
+      "byte_ratio",
+      "no_reply",
+      "is_tcp",
+      "is_udp",
+      "svc_http",
+      "svc_ssh",
+      "svc_dns"
+    ],
+    "classes": [
+      "benign",
+      "port_scan",
+      "brute_force",
+      "http_flood"
+    ],
+    "threshold": 0.00047,
+    "feature_set": "flow",
+    "seed": 42,
+    "fpr_target": 0.05,
+    "model_sha256": "c747d0fab385acdf0f32d28f093681da5905c187af3c0c6c71c0d8a20504d101",
+    "frozen_at": "2026-12-28T07:12:22+00:00",
+    "baseline": {
+      "model": "logreg_v2",
+      "features": [
+        "dur",
+        "spkts",
+        "dpkts",
+        "sbytes",
+        "dbytes",
+        "smean",
+        "dmean",
+        "byte_ratio",
+        "no_reply",
+        "is_tcp",
+        "is_udp",
+        "svc_http",
+        "svc_ssh",
+        "svc_dns",
+        "flows_60s",
+        "ports_60s",
+        "same_port_60s",
+        "small_ratio_60s",
+        "ssh_flows_60s",
+        "flows_600s",
+        "ports_600s",
+        "same_port_600s",
+        "small_ratio_600s",
+        "ssh_flows_600s"
+      ],
+      "threshold": 0.36522,
+      "file": "baseline_lr.joblib",
+      "sha256": "1d64821f9543476dcfa41ab96d4e559fde3481ba5ea24224b03d30f10cf49473"
+    },
+    "train_splits": "train (batch A + sesi latih E)",
+    "val_splits": "val (batch B + sesi val E)"
+  },
+  "threshold": 0.00047,
+  "uji_keseluruhan": {
+    "label": "uji_keseluruhan",
+    "n": 63161,
+    "per_kelas": [
+      {
+        "kelas": "benign",
+        "precision": 1.0,
+        "recall": 0.9397,
+        "f1": 0.9689,
+        "support": 2755
+      },
+      {
+        "kelas": "port_scan",
+        "precision": 0.9999,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10534
+      },
+      {
+        "kelas": "brute_force",
+        "precision": 0.9744,
+        "recall": 1.0,
+        "f1": 0.987,
+        "support": 912
+      },
+      {
+        "kelas": "http_flood",
+        "precision": 0.9971,
+        "recall": 1.0,
+        "f1": 0.9985,
+        "support": 48960
+      }
+    ],
+    "confusion": [
+      [
+        2589,
+        0,
+        24,
+        142
+      ],
+      [
+        0,
+        10534,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        912,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        48959
+      ]
+    ],
+    "benign_fp": 166,
+    "benign_n": 2755,
+    "fpr": 0.0603,
+    "fpr_wilson95": [
+      0.052,
+      0.0698
+    ],
+    "deteksi_per_serangan": {
+      "port_scan": {
+        "flow": 10534,
+        "terdeteksi_alert": 10534,
+        "recall_deteksi": 1.0,
+        "recall_wilson95": [
+          0.9996,
+          1
+        ],
+        "kelas_benar": 10534,
+        "akurasi_kelas": 1.0
+      },
+      "brute_force": {
+        "flow": 912,
+        "terdeteksi_alert": 912,
+        "recall_deteksi": 1.0,
+        "recall_wilson95": [
+          0.9958,
+          1.0
+        ],
+        "kelas_benar": 912,
+        "akurasi_kelas": 1.0
+      },
+      "http_flood": {
+        "flow": 48960,
+        "terdeteksi_alert": 48960,
+        "recall_deteksi": 1.0,
+        "recall_wilson95": [
+          0.9999,
+          1
+        ],
+        "kelas_benar": 48959,
+        "akurasi_kelas": 1.0
+      }
+    },
+    "target_benign>=1000": {
+      "benign_flow_uji": 2755,
+      "tercapai": true
+    }
+  },
+  "uji_baseline_logreg": {
+    "label": "uji_baseline_logreg",
+    "n": 63161,
+    "per_kelas": [
+      {
+        "kelas": "benign",
+        "precision": 0.894,
+        "recall": 0.9641,
+        "f1": 0.9277,
+        "support": 2755
+      },
+      {
+        "kelas": "port_scan",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10534
+      },
+      {
+        "kelas": "brute_force",
+        "precision": 0.9989,
+        "recall": 1.0,
+        "f1": 0.9995,
+        "support": 912
+      },
+      {
+        "kelas": "http_flood",
+        "precision": 0.998,
+        "recall": 0.9936,
+        "f1": 0.9958,
+        "support": 48960
+      }
+    ],
+    "confusion": [
+      [
+        2656,
+        0,
+        1,
+        98
+      ],
+      [
+        0,
+        10534,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        912,
+        0
+      ],
+      [
+        315,
+        0,
+        0,
+        48645
+      ]
+    ],
+    "benign_fp": 99,
+    "benign_n": 2755,
+    "fpr": 0.0359,
+    "fpr_wilson95": [
+      0.0296,
+      0.0436
+    ],
+    "deteksi_per_serangan": {
+      "port_scan": {
+        "flow": 10534,
+        "terdeteksi_alert": 10534,
+        "recall_deteksi": 1.0,
+        "recall_wilson95": [
+          0.9996,
+          1
+        ],
+        "kelas_benar": 10534,
+        "akurasi_kelas": 1.0
+      },
+      "brute_force": {
+        "flow": 912,
+        "terdeteksi_alert": 912,
+        "recall_deteksi": 1.0,
+        "recall_wilson95": [
+          0.9958,
+          1.0
+        ],
+        "kelas_benar": 912,
+        "akurasi_kelas": 1.0
+      },
+      "http_flood": {
+        "flow": 48960,
+        "terdeteksi_alert": 48645,
+        "recall_deteksi": 0.9936,
+        "recall_wilson95": [
+          0.9928,
+          0.9942
+        ],
+        "kelas_benar": 48645,
+        "akurasi_kelas": 1.0
+      }
+    },
+    "threshold": 0.36522,
+    "catatan": "Baseline logreg beku; pemilihan model tetap dari validasi."
+  },
+  "uji_per_sesi": {
+    "ctest01": {
+      "label": "ctest01",
+      "n": 18795,
+      "per_kelas": [
+        {
+          "kelas": "benign",
+          "precision": 1.0,
+          "recall": 0.9297,
+          "f1": 0.9635,
+          "support": 526
+        },
+        {
+          "kelas": "port_scan",
+          "precision": 0.9999,
+          "recall": 1.0,
+          "f1": 0.9999,
+          "support": 6829
+        },
+        {
+          "kelas": "brute_force",
+          "precision": 0.9848,
+          "recall": 1.0,
+          "f1": 0.9924,
+          "support": 325
+        },
+        {
+          "kelas": "http_flood",
+          "precision": 0.9971,
+          "recall": 0.9999,
+          "f1": 0.9985,
+          "support": 11115
+        }
+      ],
+      "confusion": [
+        [
+          489,
+          0,
+          5,
+          32
+        ],
+        [
+          0,
+          6829,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          325,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          11114
+        ]
+      ],
+      "benign_fp": 37,
+      "benign_n": 526,
+      "fpr": 0.0703,
+      "fpr_wilson95": [
+        0.0515,
+        0.0955
+      ],
+      "deteksi_per_serangan": {
+        "port_scan": {
+          "flow": 6829,
+          "terdeteksi_alert": 6829,
+          "recall_deteksi": 1.0,
+          "recall_wilson95": [
+            0.9994,
+            1.0
+          ],
+          "kelas_benar": 6829,
+          "akurasi_kelas": 1.0
+        },
+        "brute_force": {
+          "flow": 325,
+          "terdeteksi_alert": 325,
+          "recall_deteksi": 1.0,
+          "recall_wilson95": [
+            0.9883,
+            1.0
+          ],
+          "kelas_benar": 325,
+          "akurasi_kelas": 1.0
+        },
+        "http_flood": {
+          "flow": 11115,
+          "terdeteksi_alert": 11115,
+          "recall_deteksi": 1.0,
+          "recall_wilson95": [
+            0.9997,
+            1
+          ],
+          "kelas_benar": 11114,
+          "akurasi_kelas": 0.9999
+        }
+      }
+    },
+    "test01": {
+      "label": "test01",
+      "n": 16080,
+      "per_kelas": [
+        {
+          "kelas": "benign",
+          "precision": 1.0,
+          "recall": 0.9369,
+          "f1": 0.9674,
+          "support": 697
+        },
+        {
+          "kelas": "port_scan",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1024
+        },
+        {
+          "kelas": "brute_force",
+          "precision": 0.9363,
+          "recall": 1.0,
+          "f1": 0.9671,
+          "support": 147
+        },
+        {
+          "kelas": "http_flood",
+          "precision": 0.9976,
+          "recall": 1.0,
+          "f1": 0.9988,
+          "support": 14212
+        }
+      ],
+      "confusion": [
+        [
+          653,
+          0,
+          10,
+          34
+        ],
+        [
+          0,
+          1024,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          147,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          14212
+        ]
+      ],
+      "benign_fp": 44,
+      "benign_n": 697,
+      "fpr": 0.0631,
+      "fpr_wilson95": [
+        0.0474,
+        0.0837
+      ],
+      "deteksi_per_serangan": {
+        "port_scan": {
+          "flow": 1024,
+          "terdeteksi_alert": 1024,
+          "recall_deteksi": 1.0,
+          "recall_wilson95": [
+            0.9963,
+            1
+          ],
+          "kelas_benar": 1024,
+          "akurasi_kelas": 1.0
+        },
+        "brute_force": {
+          "flow": 147,
+          "terdeteksi_alert": 147,
+          "recall_deteksi": 1.0,
+          "recall_wilson95": [
+            0.9745,
+            1.0
+          ],
+          "kelas_benar": 147,
+          "akurasi_kelas": 1.0
+        },
+        "http_flood": {
+          "flow": 14212,
+          "terdeteksi_alert": 14212,
+          "recall_deteksi": 1.0,
+          "recall_wilson95": [
+            0.9997,
+            1
+          ],
+          "kelas_benar": 14212,
+          "akurasi_kelas": 1.0
+        }
+      }
+    },
+    "test02": {
+      "label": "test02",
+      "n": 13374,
+      "per_kelas": [
+        {
+          "kelas": "benign",
+          "precision": 1.0,
+          "recall": 0.9458,
+          "f1": 0.9721,
+          "support": 775
+        },
+        {
+          "kelas": "port_scan",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1781
+        },
+        {
+          "kelas": "brute_force",
+          "precision": 0.9799,
+          "recall": 1.0,
+          "f1": 0.9899,
+          "support": 244
+        },
+        {
+          "kelas": "http_flood",
+          "precision": 0.9965,
+          "recall": 1.0,
+          "f1": 0.9983,
+          "support": 10574
+        }
+      ],
+      "confusion": [
+        [
+          733,
+          0,
+          5,
+          37
+        ],
+        [
+          0,
+          1781,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          244,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10574
+        ]
+      ],
+      "benign_fp": 42,
+      "benign_n": 775,
+      "fpr": 0.0542,
+      "fpr_wilson95": [
+        0.0403,
+        0.0724
+      ],
+      "deteksi_per_serangan": {
+        "port_scan": {
+          "flow": 1781,
+          "terdeteksi_alert": 1781,
+          "recall_deteksi": 1.0,
+          "recall_wilson95": [
+            0.9978,
+            1
+          ],
+          "kelas_benar": 1781,
+          "akurasi_kelas": 1.0
+        },
+        "brute_force": {
+          "flow": 244,
+          "terdeteksi_alert": 244,
+          "recall_deteksi": 1.0,
+          "recall_wilson95": [
+            0.9845,
+            1
+          ],
+          "kelas_benar": 244,
+          "akurasi_kelas": 1.0
+        },
+        "http_flood": {
+          "flow": 10574,
+          "terdeteksi_alert": 10574,
+          "recall_deteksi": 1.0,
+          "recall_wilson95": [
+            0.9996,
+            1
+          ],
+          "kelas_benar": 10574,
+          "akurasi_kelas": 1.0
+        }
+      }
+    },
+    "test03": {
+      "label": "test03",
+      "n": 14912,
+      "per_kelas": [
+        {
+          "kelas": "benign",
+          "precision": 1.0,
+          "recall": 0.9432,
+          "f1": 0.9708,
+          "support": 757
+        },
+        {
+          "kelas": "port_scan",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 900
+        },
+        {
+          "kelas": "brute_force",
+          "precision": 0.98,
+          "recall": 1.0,
+          "f1": 0.9899,
+          "support": 196
+        },
+        {
+          "kelas": "http_flood",
+          "precision": 0.997,
+          "recall": 1.0,
+          "f1": 0.9985,
+          "support": 13059
+        }
+      ],
+      "confusion": [
+        [
+          714,
+          0,
+          4,
+          39
+        ],
+        [
+          0,
+          900,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          196,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          13059
+        ]
+      ],
+      "benign_fp": 43,
+      "benign_n": 757,
+      "fpr": 0.0568,
+      "fpr_wilson95": [
+        0.0424,
+        0.0756
+      ],
+      "deteksi_per_serangan": {
+        "port_scan": {
+          "flow": 900,
+          "terdeteksi_alert": 900,
+          "recall_deteksi": 1.0,
+          "recall_wilson95": [
+            0.9957,
+            1.0
+          ],
+          "kelas_benar": 900,
+          "akurasi_kelas": 1.0
+        },
+        "brute_force": {
+          "flow": 196,
+          "terdeteksi_alert": 196,
+          "recall_deteksi": 1.0,
+          "recall_wilson95": [
+            0.9808,
+            1
+          ],
+          "kelas_benar": 196,
+          "akurasi_kelas": 1.0
+        },
+        "http_flood": {
+          "flow": 13059,
+          "terdeteksi_alert": 13059,
+          "recall_deteksi": 1.0,
+          "recall_wilson95": [
+            0.9997,
+            1
+          ],
+          "kelas_benar": 13059,
+          "akurasi_kelas": 1.0
+        }
+      }
+    }
+  },
+  "uji_sesi_dasar": {
+    "label": "base",
+    "n": 44366,
+    "per_kelas": [
+      {
+        "kelas": "benign",
+        "precision": 1.0,
+        "recall": 0.9421,
+        "f1": 0.9702,
+        "support": 2229
+      },
+      {
+        "kelas": "port_scan",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3705
+      },
+      {
+        "kelas": "brute_force",
+        "precision": 0.9686,
+        "recall": 1.0,
+        "f1": 0.9841,
+        "support": 587
+      },
+      {
+        "kelas": "http_flood",
+        "precision": 0.9971,
+        "recall": 1.0,
+        "f1": 0.9985,
+        "support": 37845
+      }
+    ],
+    "confusion": [
+      [
+        2100,
+        0,
+        19,
+        110
+      ],
+      [
+        0,
+        3705,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        587,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        37845
+      ]
+    ],
+    "benign_fp": 129,
+    "benign_n": 2229,
+    "fpr": 0.0579,
+    "fpr_wilson95": [
+      0.0489,
+      0.0683
+    ],
+    "deteksi_per_serangan": {
+      "port_scan": {
+        "flow": 3705,
+        "terdeteksi_alert": 3705,
+        "recall_deteksi": 1.0,
+        "recall_wilson95": [
+          0.999,
+          1
+        ],
+        "kelas_benar": 3705,
+        "akurasi_kelas": 1.0
+      },
+      "brute_force": {
+        "flow": 587,
+        "terdeteksi_alert": 587,
+        "recall_deteksi": 1.0,
+        "recall_wilson95": [
+          0.9935,
+          1.0
+        ],
+        "kelas_benar": 587,
+        "akurasi_kelas": 1.0
+      },
+      "http_flood": {
+        "flow": 37845,
+        "terdeteksi_alert": 37845,
+        "recall_deteksi": 1.0,
+        "recall_wilson95": [
+          0.9999,
+          1
+        ],
+        "kelas_benar": 37845,
+        "akurasi_kelas": 1.0
+      }
+    }
+  },
+  "uji_sesi_berantai": {
+    "label": "chain",
+    "n": 18795,
+    "per_kelas": [
+      {
+        "kelas": "benign",
+        "precision": 1.0,
+        "recall": 0.9297,
+        "f1": 0.9635,
+        "support": 526
+      },
+      {
+        "kelas": "port_scan",
+        "precision": 0.9999,
+        "recall": 1.0,
+        "f1": 0.9999,
+        "support": 6829
+      },
+      {
+        "kelas": "brute_force",
+        "precision": 0.9848,
+        "recall": 1.0,
+        "f1": 0.9924,
+        "support": 325
+      },
+      {
+        "kelas": "http_flood",
+        "precision": 0.9971,
+        "recall": 0.9999,
+        "f1": 0.9985,
+        "support": 11115
+      }
+    ],
+    "confusion": [
+      [
+        489,
+        0,
+        5,
+        32
+      ],
+      [
+        0,
+        6829,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        325,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        11114
+      ]
+    ],
+    "benign_fp": 37,
+    "benign_n": 526,
+    "fpr": 0.0703,
+    "fpr_wilson95": [
+      0.0515,
+      0.0955
+    ],
+    "deteksi_per_serangan": {
+      "port_scan": {
+        "flow": 6829,
+        "terdeteksi_alert": 6829,
+        "recall_deteksi": 1.0,
+        "recall_wilson95": [
+          0.9994,
+          1.0
+        ],
+        "kelas_benar": 6829,
+        "akurasi_kelas": 1.0
+      },
+      "brute_force": {
+        "flow": 325,
+        "terdeteksi_alert": 325,
+        "recall_deteksi": 1.0,
+        "recall_wilson95": [
+          0.9883,
+          1.0
+        ],
+        "kelas_benar": 325,
+        "akurasi_kelas": 1.0
+      },
+      "http_flood": {
+        "flow": 11115,
+        "terdeteksi_alert": 11115,
+        "recall_deteksi": 1.0,
+        "recall_wilson95": [
+          0.9997,
+          1
+        ],
+        "kelas_benar": 11114,
+        "akurasi_kelas": 0.9999
+      }
+    }
+  },
+  "fpr_benign": {
+    "semua_benign_uji": {
+      "n": 2755,
+      "fp": 166,
+      "fpr": 0.0603,
+      "wilson95": [
+        0.052,
+        0.0698
+      ]
+    },
+    "serentak_atau_sesudah_serangan": {
+      "n": 2748,
+      "fp": 166,
+      "fpr": 0.0604,
+      "wilson95": [
+        0.0521,
+        0.0699
+      ]
+    },
+    "sesudah_serangan_IP_sama": {
+      "n": 459,
+      "fp": 39,
+      "fpr": 0.085,
+      "wilson95": [
+        0.0628,
+        0.114
+      ]
+    },
+    "sesudah_serangan_IP_sama_per_pendahulu": {
+      "brute_force": {
+        "n": 225,
+        "fp": 25,
+        "fpr": 0.1111,
+        "wilson95": [
+          0.0764,
+          0.1589
+        ]
+      },
+      "http_flood": {
+        "n": 85,
+        "fp": 7,
+        "fpr": 0.0824,
+        "wilson95": [
+          0.0405,
+          0.1604
+        ]
+      },
+      "port_scan": {
+        "n": 149,
+        "fp": 7,
+        "fpr": 0.047,
+        "wilson95": [
+          0.0229,
+          0.0938
+        ]
+      }
+    }
+  },
+  "evasion": {
+    "evasion_slow_scan": {
+      "flow": 228,
+      "target>=50": true,
+      "terdeteksi_alert": 228,
+      "recall_deteksi": 1.0,
+      "recall_wilson95": [
+        0.9834,
+        1
+      ],
+      "kelas_benar": 228,
+      "akurasi_kelas": 1.0,
+      "distribusi_kelas": {
+        "benign": 0,
+        "port_scan": 228,
+        "brute_force": 0,
+        "http_flood": 0
+      }
+    },
+    "evasion_slow_brute": {
+      "flow": 70,
+      "target>=50": true,
+      "terdeteksi_alert": 70,
+      "recall_deteksi": 1.0,
+      "recall_wilson95": [
+        0.948,
+        1.0
+      ],
+      "kelas_benar": 70,
+      "akurasi_kelas": 1.0,
+      "distribusi_kelas": {
+        "benign": 0,
+        "port_scan": 0,
+        "brute_force": 70,
+        "http_flood": 0
+      }
+    }
+  },
+  "per_aktivitas_uji": {
+    "kebijakan_soar": {
+      "block_score": 0.9,
+      "block_min_alerts_60s": 3,
+      "catatan": "proyeksi luring dari skor beku; angka block resmi dari lari live response"
+    },
+    "serangan_per_kelas": {
+      "brute_force": {
+        "n_aktivitas": 5,
+        "n_terdeteksi": 5,
+        "rasio_deteksi_aktivitas": 1.0,
+        "deteksi_wilson95": [
+          0.5655,
+          1
+        ],
+        "median_flow_ke_alert_pertama": 1,
+        "median_detik_ke_alert_pertama": 0.906,
+        "n_akan_diblokir_proyeksi": 5,
+        "median_detik_ke_block_proyeksi": 1.212,
+        "aktivitas": [
+          {
+            "session": "test01",
+            "ip": "172.30.2.11",
+            "n_flow": 147,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 0.639,
+            "akan_diblokir": true,
+            "detik_ke_block": 0.918
+          },
+          {
+            "session": "test02",
+            "ip": "172.30.2.11",
+            "n_flow": 244,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 1.185,
+            "akan_diblokir": true,
+            "detik_ke_block": 1.497
+          },
+          {
+            "session": "test03",
+            "ip": "172.30.2.13",
+            "n_flow": 196,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 0.673,
+            "akan_diblokir": true,
+            "detik_ke_block": 0.999
+          },
+          {
+            "session": "ctest01",
+            "ip": "172.30.2.16",
+            "n_flow": 129,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 2.186,
+            "akan_diblokir": true,
+            "detik_ke_block": 2.516
+          },
+          {
+            "session": "ctest01",
+            "ip": "172.30.2.15",
+            "n_flow": 196,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 0.906,
+            "akan_diblokir": true,
+            "detik_ke_block": 1.212
+          }
+        ]
+      },
+      "http_flood": {
+        "n_aktivitas": 6,
+        "n_terdeteksi": 6,
+        "rasio_deteksi_aktivitas": 1.0,
+        "deteksi_wilson95": [
+          0.6097,
+          1.0
+        ],
+        "median_flow_ke_alert_pertama": 1,
+        "median_detik_ke_alert_pertama": 0.889,
+        "n_akan_diblokir_proyeksi": 6,
+        "median_detik_ke_block_proyeksi": 0.889,
+        "aktivitas": [
+          {
+            "session": "test01",
+            "ip": "172.30.2.12",
+            "n_flow": 14212,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 0.527,
+            "akan_diblokir": true,
+            "detik_ke_block": 0.527
+          },
+          {
+            "session": "test02",
+            "ip": "172.30.2.16",
+            "n_flow": 10574,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 0.564,
+            "akan_diblokir": true,
+            "detik_ke_block": 0.568
+          },
+          {
+            "session": "test03",
+            "ip": "172.30.2.14",
+            "n_flow": 13059,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 0.694,
+            "akan_diblokir": true,
+            "detik_ke_block": 0.694
+          },
+          {
+            "session": "ctest01",
+            "ip": "172.30.2.14",
+            "n_flow": 2769,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 0.889,
+            "akan_diblokir": true,
+            "detik_ke_block": 0.889
+          },
+          {
+            "session": "ctest01",
+            "ip": "172.30.2.13",
+            "n_flow": 2673,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 1.426,
+            "akan_diblokir": true,
+            "detik_ke_block": 1.435
+          },
+          {
+            "session": "ctest01",
+            "ip": "172.30.2.15",
+            "n_flow": 5673,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 1.18,
+            "akan_diblokir": true,
+            "detik_ke_block": 1.18
+          }
+        ]
+      },
+      "port_scan": {
+        "n_aktivitas": 7,
+        "n_terdeteksi": 7,
+        "rasio_deteksi_aktivitas": 1.0,
+        "deteksi_wilson95": [
+          0.6457,
+          1
+        ],
+        "median_flow_ke_alert_pertama": 1,
+        "median_detik_ke_alert_pertama": 1.02,
+        "n_akan_diblokir_proyeksi": 7,
+        "median_detik_ke_block_proyeksi": 1.02,
+        "aktivitas": [
+          {
+            "session": "test01",
+            "ip": "172.30.2.14",
+            "n_flow": 1024,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 1.119,
+            "akan_diblokir": true,
+            "detik_ke_block": 1.122
+          },
+          {
+            "session": "test02",
+            "ip": "172.30.2.13",
+            "n_flow": 1781,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 0.646,
+            "akan_diblokir": true,
+            "detik_ke_block": 0.646
+          },
+          {
+            "session": "test03",
+            "ip": "172.30.2.12",
+            "n_flow": 900,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 0.931,
+            "akan_diblokir": true,
+            "detik_ke_block": 0.931
+          },
+          {
+            "session": "ctest01",
+            "ip": "172.30.2.14",
+            "n_flow": 2048,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 1.022,
+            "akan_diblokir": true,
+            "detik_ke_block": 1.022
+          },
+          {
+            "session": "ctest01",
+            "ip": "172.30.2.16",
+            "n_flow": 1500,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 1.41,
+            "akan_diblokir": true,
+            "detik_ke_block": 1.41
+          },
+          {
+            "session": "ctest01",
+            "ip": "172.30.2.13",
+            "n_flow": 1500,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 0.894,
+            "akan_diblokir": true,
+            "detik_ke_block": 0.894
+          },
+          {
+            "session": "ctest01",
+            "ip": "172.30.2.11",
+            "n_flow": 1781,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 1.02,
+            "akan_diblokir": true,
+            "detik_ke_block": 1.02
+          }
+        ]
+      }
+    },
+    "benign_per_aktivitas": {
+      "n_aktivitas": 16,
+      "n_aktivitas_dengan_FP": 16,
+      "n_aktivitas_akan_diblokir_proyeksi": 0,
+      "n_aktivitas_hanya_dicatat_proyeksi": 16,
+      "total_flow": 2755,
+      "aktivitas": [
+        {
+          "session": "test01",
+          "ip": "172.30.2.14",
+          "n_flow": 75,
+          "fp": 4,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "benign_sesudah_serangan_IP_sama",
+          "after": "port_scan"
+        },
+        {
+          "session": "test01",
+          "ip": "172.30.2.15",
+          "n_flow": 267,
+          "fp": 26,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        },
+        {
+          "session": "test01",
+          "ip": "172.30.2.13",
+          "n_flow": 169,
+          "fp": 10,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        },
+        {
+          "session": "test01",
+          "ip": "172.30.2.16",
+          "n_flow": 186,
+          "fp": 4,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        },
+        {
+          "session": "test02",
+          "ip": "172.30.2.15",
+          "n_flow": 196,
+          "fp": 12,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        },
+        {
+          "session": "test02",
+          "ip": "172.30.2.12",
+          "n_flow": 169,
+          "fp": 10,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        },
+        {
+          "session": "test02",
+          "ip": "172.30.2.14",
+          "n_flow": 251,
+          "fp": 10,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        },
+        {
+          "session": "test02",
+          "ip": "172.30.2.11",
+          "n_flow": 159,
+          "fp": 10,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "benign_sesudah_serangan_IP_sama",
+          "after": "brute_force"
+        },
+        {
+          "session": "test03",
+          "ip": "172.30.2.14",
+          "n_flow": 85,
+          "fp": 7,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "benign_sesudah_serangan_IP_sama",
+          "after": "http_flood"
+        },
+        {
+          "session": "test03",
+          "ip": "172.30.2.16",
+          "n_flow": 253,
+          "fp": 14,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        },
+        {
+          "session": "test03",
+          "ip": "172.30.2.11",
+          "n_flow": 177,
+          "fp": 9,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        },
+        {
+          "session": "test03",
+          "ip": "172.30.2.15",
+          "n_flow": 242,
+          "fp": 13,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        },
+        {
+          "session": "ctest01",
+          "ip": "172.30.2.16",
+          "n_flow": 66,
+          "fp": 15,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "benign_sesudah_serangan_IP_sama",
+          "after": "brute_force"
+        },
+        {
+          "session": "ctest01",
+          "ip": "172.30.2.13",
+          "n_flow": 74,
+          "fp": 3,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "benign_sesudah_serangan_IP_sama",
+          "after": "port_scan"
+        },
+        {
+          "session": "ctest01",
+          "ip": "172.30.2.11",
+          "n_flow": 33,
+          "fp": 2,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        },
+        {
+          "session": "ctest01",
+          "ip": "172.30.2.12",
+          "n_flow": 353,
+          "fp": 17,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        }
+      ]
+    }
+  },
+  "per_aktivitas_evasion": {
+    "kebijakan_soar": {
+      "block_score": 0.9,
+      "block_min_alerts_60s": 3,
+      "catatan": "proyeksi luring dari skor beku; angka block resmi dari lari live response"
+    },
+    "serangan_per_kelas": {
+      "evasion_slow_brute": {
+        "n_aktivitas": 1,
+        "n_terdeteksi": 1,
+        "rasio_deteksi_aktivitas": 1.0,
+        "deteksi_wilson95": [
+          0.2065,
+          1
+        ],
+        "median_flow_ke_alert_pertama": 1,
+        "median_detik_ke_alert_pertama": 0.785,
+        "n_akan_diblokir_proyeksi": 1,
+        "median_detik_ke_block_proyeksi": 11.832,
+        "aktivitas": [
+          {
+            "session": "evas01",
+            "ip": "172.30.2.14",
+            "n_flow": 70,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 0.785,
+            "akan_diblokir": true,
+            "detik_ke_block": 11.832
+          }
+        ]
+      },
+      "evasion_slow_scan": {
+        "n_aktivitas": 1,
+        "n_terdeteksi": 1,
+        "rasio_deteksi_aktivitas": 1.0,
+        "deteksi_wilson95": [
+          0.2065,
+          1
+        ],
+        "median_flow_ke_alert_pertama": 1,
+        "median_detik_ke_alert_pertama": 3.685,
+        "n_akan_diblokir_proyeksi": 1,
+        "median_detik_ke_block_proyeksi": 6.086,
+        "aktivitas": [
+          {
+            "session": "evas01",
+            "ip": "172.30.2.16",
+            "n_flow": 228,
+            "terdeteksi": true,
+            "flow_ke_alert": 1,
+            "detik_ke_alert": 3.685,
+            "akan_diblokir": true,
+            "detik_ke_block": 6.086
+          }
+        ]
+      }
+    },
+    "benign_per_aktivitas": {
+      "n_aktivitas": 3,
+      "n_aktivitas_dengan_FP": 3,
+      "n_aktivitas_akan_diblokir_proyeksi": 0,
+      "n_aktivitas_hanya_dicatat_proyeksi": 3,
+      "total_flow": 755,
+      "aktivitas": [
+        {
+          "session": "evas01",
+          "ip": "172.30.2.11",
+          "n_flow": 256,
+          "fp": 21,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        },
+        {
+          "session": "evas01",
+          "ip": "172.30.2.13",
+          "n_flow": 254,
+          "fp": 9,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        },
+        {
+          "session": "evas01",
+          "ip": "172.30.2.15",
+          "n_flow": 245,
+          "fp": 6,
+          "ada_fp": true,
+          "akan_diblokir": false,
+          "note": "",
+          "after": ""
+        }
+      ]
+    }
+  }
+}

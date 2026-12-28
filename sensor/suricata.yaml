@@ -1,0 +1,28 @@
+%YAML 1.1
+---
+vars:
+  address-groups: {HOME_NET: "[172.30.0.10/32]", EXTERNAL_NET: "!$HOME_NET"}
+  port-groups: {SSH_PORTS: "22", HTTP_PORTS: "80"}
+default-log-dir: /eve
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types: [flow]
+af-packet:
+  - interface: eth0
+    cluster-id: 99
+    cluster-type: cluster_flow
+    defrag: yes
+app-layer:
+  protocols:
+    http: {enabled: yes}
+    ssh: {enabled: yes}
+    dns: {udp: {enabled: yes, detection-ports: {dp: 53}}, tcp: {enabled: yes, detection-ports: {dp: 53}}}
+# Batas waktu dipendekkan supaya event flow cepat terbit (menekan MTTD).
+flow-timeouts:
+  default: {new: 5, established: 120, closed: 0, bypassed: 60, emergency-new: 3, emergency-established: 60, emergency-closed: 0}
+  tcp: {new: 5, established: 300, closed: 1, bypassed: 60, emergency-new: 3, emergency-established: 60, emergency-closed: 0}
+  udp: {new: 5, established: 30, bypassed: 60, emergency-new: 3, emergency-established: 30}
+rule-files: []

@@ -1,0 +1,16 @@
+{
+  "benign_uji": 2755,
+  "alarm_palsu": 166,
+  "skor_maks": 0.43,
+  "skor>=0.9": 0,
+  "naik_ke_analis": 37,
+  "hanya_dicatat": 129,
+  "per_sesi": {
+    "test01": 10,
+    "test02": 10,
+    "test03": 10,
+    "ctest01": 7
+  },
+  "durasi_sesi_uji_jam": 0.359,
+  "naik_per_jam": 103.1
+}

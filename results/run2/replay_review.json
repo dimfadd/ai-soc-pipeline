@@ -1,0 +1,326 @@
+{
+  "model": "run2",
+  "feature_set": "flow",
+  "threshold": 0.00047,
+  "HASIL_UTAMA_test": {
+    "riwayat_minim_flow_awal (N=12 per IP)": {
+      "http_flood": {
+        "flow": 72,
+        "alert": 72,
+        "skor>=0.9": 72,
+        "kelas": {
+          "http_flood": 72
+        }
+      },
+      "port_scan": {
+        "flow": 84,
+        "alert": 84,
+        "skor>=0.9": 84,
+        "kelas": {
+          "port_scan": 84
+        }
+      },
+      "brute_force": {
+        "flow": 60,
+        "alert": 60,
+        "skor>=0.9": 60,
+        "kelas": {
+          "brute_force": 60
+        }
+      }
+    },
+    "riwayat_nol (flows_600s<=1)": {
+      "http_flood": {
+        "flow": 4,
+        "alert": 4,
+        "skor>=0.9": 4,
+        "kelas": {
+          "http_flood": 4
+        }
+      },
+      "port_scan": {
+        "flow": 5,
+        "alert": 5,
+        "skor>=0.9": 5,
+        "kelas": {
+          "port_scan": 5
+        }
+      },
+      "brute_force": {
+        "flow": 4,
+        "alert": 4,
+        "skor>=0.9": 4,
+        "kelas": {
+          "brute_force": 4
+        }
+      }
+    },
+    "benign_sesudah_serangan_IP_sama": {
+      "total": {
+        "flow": 459,
+        "alert": 39,
+        "skor>=0.9": 0,
+        "kelas": {
+          "benign": 420,
+          "brute_force": 8,
+          "http_flood": 31
+        }
+      },
+      "per_pendahulu": {
+        "port_scan": {
+          "flow": 149,
+          "alert": 7,
+          "skor>=0.9": 0,
+          "kelas": {
+            "benign": 142,
+            "brute_force": 2,
+            "http_flood": 5
+          }
+        },
+        "brute_force": {
+          "flow": 225,
+          "alert": 25,
+          "skor>=0.9": 0,
+          "kelas": {
+            "benign": 200,
+            "brute_force": 6,
+            "http_flood": 19
+          }
+        },
+        "http_flood": {
+          "flow": 85,
+          "alert": 7,
+          "skor>=0.9": 0,
+          "kelas": {
+            "benign": 78,
+            "http_flood": 7
+          }
+        }
+      }
+    },
+    "benign_IP_bersih": {
+      "flow": 2263,
+      "alert": 125,
+      "skor>=0.9": 0,
+      "kelas": {
+        "benign": 2138,
+        "brute_force": 15,
+        "http_flood": 110
+      }
+    }
+  },
+  "pembanding_val": {
+    "riwayat_minim_flow_awal (N=12 per IP)": {
+      "port_scan": {
+        "flow": 72,
+        "alert": 72,
+        "skor>=0.9": 72,
+        "kelas": {
+          "port_scan": 72
+        }
+      },
+      "http_flood": {
+        "flow": 60,
+        "alert": 60,
+        "skor>=0.9": 60,
+        "kelas": {
+          "http_flood": 60
+        }
+      },
+      "brute_force": {
+        "flow": 48,
+        "alert": 48,
+        "skor>=0.9": 48,
+        "kelas": {
+          "brute_force": 48
+        }
+      }
+    },
+    "riwayat_nol (flows_600s<=1)": {
+      "port_scan": {
+        "flow": 4,
+        "alert": 4,
+        "skor>=0.9": 4,
+        "kelas": {
+          "port_scan": 4
+        }
+      },
+      "http_flood": {
+        "flow": 3,
+        "alert": 3,
+        "skor>=0.9": 3,
+        "kelas": {
+          "http_flood": 3
+        }
+      },
+      "brute_force": {
+        "flow": 3,
+        "alert": 3,
+        "skor>=0.9": 3,
+        "kelas": {
+          "brute_force": 3
+        }
+      }
+    },
+    "benign_sesudah_serangan_IP_sama": {
+      "total": {
+        "flow": 320,
+        "alert": 14,
+        "skor>=0.9": 0,
+        "kelas": {
+          "benign": 306,
+          "brute_force": 3,
+          "http_flood": 11
+        }
+      },
+      "per_pendahulu": {
+        "http_flood": {
+          "flow": 165,
+          "alert": 5,
+          "skor>=0.9": 0,
+          "kelas": {
+            "benign": 160,
+            "brute_force": 2,
+            "http_flood": 3
+          }
+        },
+        "port_scan": {
+          "flow": 100,
+          "alert": 6,
+          "skor>=0.9": 0,
+          "kelas": {
+            "benign": 94,
+            "http_flood": 6
+          }
+        },
+        "brute_force": {
+          "flow": 55,
+          "alert": 3,
+          "skor>=0.9": 0,
+          "kelas": {
+            "benign": 52,
+            "brute_force": 1,
+            "http_flood": 2
+          }
+        }
+      }
+    },
+    "benign_IP_bersih": {
+      "flow": 1468,
+      "alert": 73,
+      "skor>=0.9": 1,
+      "kelas": {
+        "benign": 1395,
+        "brute_force": 1,
+        "http_flood": 72
+      }
+    }
+  },
+  "pembanding_train": {
+    "riwayat_minim_flow_awal (N=12 per IP)": {
+      "port_scan": {
+        "flow": 216,
+        "alert": 216,
+        "skor>=0.9": 216,
+        "kelas": {
+          "port_scan": 216
+        }
+      },
+      "http_flood": {
+        "flow": 180,
+        "alert": 180,
+        "skor>=0.9": 180,
+        "kelas": {
+          "http_flood": 180
+        }
+      },
+      "brute_force": {
+        "flow": 144,
+        "alert": 144,
+        "skor>=0.9": 144,
+        "kelas": {
+          "brute_force": 144
+        }
+      }
+    },
+    "riwayat_nol (flows_600s<=1)": {
+      "port_scan": {
+        "flow": 12,
+        "alert": 12,
+        "skor>=0.9": 12,
+        "kelas": {
+          "port_scan": 12
+        }
+      },
+      "http_flood": {
+        "flow": 9,
+        "alert": 9,
+        "skor>=0.9": 9,
+        "kelas": {
+          "http_flood": 9
+        }
+      },
+      "brute_force": {
+        "flow": 9,
+        "alert": 9,
+        "skor>=0.9": 9,
+        "kelas": {
+          "brute_force": 9
+        }
+      }
+    },
+    "benign_sesudah_serangan_IP_sama": {
+      "total": {
+        "flow": 1196,
+        "alert": 44,
+        "skor>=0.9": 1,
+        "kelas": {
+          "benign": 1152,
+          "brute_force": 7,
+          "http_flood": 37
+        }
+      },
+      "per_pendahulu": {
+        "tak_tercatat": {
+          "flow": 730,
+          "alert": 18,
+          "skor>=0.9": 0,
+          "kelas": {
+            "benign": 712,
+            "brute_force": 3,
+            "http_flood": 15
+          }
+        },
+        "http_flood": {
+          "flow": 399,
+          "alert": 25,
+          "skor>=0.9": 1,
+          "kelas": {
+            "benign": 374,
+            "brute_force": 4,
+            "http_flood": 21
+          }
+        },
+        "brute_force": {
+          "flow": 67,
+          "alert": 1,
+          "skor>=0.9": 0,
+          "kelas": {
+            "benign": 66,
+            "http_flood": 1
+          }
+        }
+      }
+    },
+    "benign_IP_bersih": {
+      "flow": 5192,
+      "alert": 148,
+      "skor>=0.9": 1,
+      "kelas": {
+        "benign": 5044,
+        "brute_force": 22,
+        "http_flood": 126
+      }
+    }
+  }
+}

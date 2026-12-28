@@ -1,0 +1,4 @@
+{
+  "aisoc-alerts": "{\"count\":1176,\"_shards\":{\"total\":1,\"successful\":1,\"skipped\":0,\"failed\":0}}",
+  "aisoc-flows": "{\"count\":67,\"_shards\":{\"total\":1,\"successful\":1,\"skipped\":0,\"failed\":0}}"
+}

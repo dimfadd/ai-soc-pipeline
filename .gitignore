@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+data/
+results/run2/features.jsonl
+results/eve_flow.jsonl
+results/alerts.jsonl
+results/collect.jsonl
+*.bak
+~$*

@@ -1,0 +1,124 @@
+{
+  "ringkas_biner": {
+    "TP": 6035,
+    "FP": 4,
+    "FN": 0,
+    "TN": 70,
+    "precision": 0.9993,
+    "recall": 1.0,
+    "f1": 0.9997,
+    "fpr": 0.0541
+  },
+  "per_serangan": [
+    {
+      "serangan": "port_scan",
+      "flow": 1822,
+      "terdeteksi": 1822,
+      "kelas_benar": 1822,
+      "recall": 1.0,
+      "akurasi_kelas": 1.0,
+      "mttd_s": 2.64
+    },
+    {
+      "serangan": "brute_force",
+      "flow": 294,
+      "terdeteksi": 294,
+      "kelas_benar": 292,
+      "recall": 1.0,
+      "akurasi_kelas": 0.993,
+      "mttd_s": 4.67
+    },
+    {
+      "serangan": "http_flood",
+      "flow": 3777,
+      "terdeteksi": 3777,
+      "kelas_benar": 3777,
+      "recall": 1.0,
+      "akurasi_kelas": 1.0,
+      "mttd_s": 3.0
+    },
+    {
+      "serangan": "evasion_slow_scan",
+      "flow": 133,
+      "terdeteksi": 133,
+      "kelas_benar": 133,
+      "recall": 1.0,
+      "akurasi_kelas": 1.0,
+      "mttd_s": 6.43
+    },
+    {
+      "serangan": "evasion_slow_brute",
+      "flow": 9,
+      "terdeteksi": 9,
+      "kelas_benar": 8,
+      "recall": 1.0,
+      "akurasi_kelas": 0.889,
+      "mttd_s": 6.27
+    }
+  ],
+  "evasion": {
+    "port_scan_vs_slow": [
+      {
+        "serangan": "port_scan",
+        "flow": 1822,
+        "terdeteksi": 1822,
+        "kelas_benar": 1822,
+        "recall": 1.0,
+        "akurasi_kelas": 1.0,
+        "mttd_s": 2.64
+      },
+      {
+        "serangan": "evasion_slow_scan",
+        "flow": 133,
+        "terdeteksi": 133,
+        "kelas_benar": 133,
+        "recall": 1.0,
+        "akurasi_kelas": 1.0,
+        "mttd_s": 6.43
+      }
+    ],
+    "brute_vs_slow": [
+      {
+        "serangan": "brute_force",
+        "flow": 294,
+        "terdeteksi": 294,
+        "kelas_benar": 292,
+        "recall": 1.0,
+        "akurasi_kelas": 0.993,
+        "mttd_s": 4.67
+      },
+      {
+        "serangan": "evasion_slow_brute",
+        "flow": 9,
+        "terdeteksi": 9,
+        "kelas_benar": 8,
+        "recall": 1.0,
+        "akurasi_kelas": 0.889,
+        "mttd_s": 6.27
+      }
+    ]
+  },
+  "latensi_ms": {
+    "inferensi": {
+      "rata2": 2.197,
+      "p95": 3.66,
+      "maks": 28.221
+    },
+    "xai": {
+      "rata2": 2.488,
+      "p95": 4.164,
+      "maks": 28.753
+    },
+    "pipeline": {
+      "rata2": 16867.425,
+      "p95": 30236.01,
+      "maks": 30921.02
+    }
+  },
+  "respons": {
+    "jumlah_blokir": 1,
+    "mttr_s": 10.75,
+    "latensi_penegakan_s": 0.022
+  },
+  "jumlah_flow_dinilai": 13122
+}

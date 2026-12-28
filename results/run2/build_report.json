@@ -1,0 +1,254 @@
+{
+  "total_flow_mentah_IPv4_nontarget": 232460,
+  "batch_dipakai": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "flow_tanpa_sesi (antar-sesi/gap)": 0,
+  "flow_tanpa_label_dalam_sesi": 0,
+  "flow_tak_terlabeli_per_ip": {},
+  "flow_berlabel": 232460,
+  "per_label": {
+    "benign": 11891,
+    "port_scan": 46446,
+    "http_flood": 170046,
+    "brute_force": 3779,
+    "evasion_slow_scan": 228,
+    "evasion_slow_brute": 70
+  },
+  "per_split_label": {
+    "train": {
+      "benign": 6548,
+      "port_scan": 28783,
+      "http_flood": 93793,
+      "brute_force": 2135
+    },
+    "val": {
+      "benign": 1833,
+      "port_scan": 7129,
+      "http_flood": 27293,
+      "brute_force": 732
+    },
+    "test": {
+      "benign": 2755,
+      "http_flood": 48960,
+      "port_scan": 10534,
+      "brute_force": 912
+    },
+    "evasion": {
+      "benign": 755,
+      "evasion_slow_scan": 228,
+      "evasion_slow_brute": 70
+    }
+  },
+  "flow_berlabel_per_sesi": {
+    "train01": {
+      "split": "train",
+      "kind": "base",
+      "flow_berlabel": 12757,
+      "per_kelas": {
+        "benign": 938,
+        "port_scan": 900,
+        "http_flood": 10772,
+        "brute_force": 147
+      }
+    },
+    "train02": {
+      "split": "train",
+      "kind": "base",
+      "flow_berlabel": 10860,
+      "per_kelas": {
+        "benign": 801,
+        "brute_force": 196,
+        "http_flood": 8082,
+        "port_scan": 1781
+      }
+    },
+    "train03": {
+      "split": "train",
+      "kind": "base",
+      "flow_berlabel": 14957,
+      "per_kelas": {
+        "benign": 780,
+        "http_flood": 12530,
+        "port_scan": 1500,
+        "brute_force": 147
+      }
+    },
+    "train04": {
+      "split": "train",
+      "kind": "base",
+      "flow_berlabel": 9800,
+      "per_kelas": {
+        "port_scan": 1500,
+        "benign": 887,
+        "brute_force": 244,
+        "http_flood": 7169
+      }
+    },
+    "train05": {
+      "split": "train",
+      "kind": "base",
+      "flow_berlabel": 13301,
+      "per_kelas": {
+        "benign": 723,
+        "brute_force": 197,
+        "http_flood": 10333,
+        "port_scan": 2048
+      }
+    },
+    "train06": {
+      "split": "train",
+      "kind": "base",
+      "flow_berlabel": 10126,
+      "per_kelas": {
+        "http_flood": 7004,
+        "benign": 854,
+        "port_scan": 2048,
+        "brute_force": 220
+      }
+    },
+    "val01": {
+      "split": "val",
+      "kind": "base",
+      "flow_berlabel": 9383,
+      "per_kelas": {
+        "benign": 655,
+        "port_scan": 900,
+        "http_flood": 7682,
+        "brute_force": 146
+      }
+    },
+    "val02": {
+      "split": "val",
+      "kind": "base",
+      "flow_berlabel": 10710,
+      "per_kelas": {
+        "benign": 766,
+        "brute_force": 195,
+        "http_flood": 8725,
+        "port_scan": 1024
+      }
+    },
+    "test01": {
+      "split": "test",
+      "kind": "base",
+      "flow_berlabel": 16080,
+      "per_kelas": {
+        "benign": 697,
+        "http_flood": 14212,
+        "port_scan": 1024,
+        "brute_force": 147
+      }
+    },
+    "test02": {
+      "split": "test",
+      "kind": "base",
+      "flow_berlabel": 13374,
+      "per_kelas": {
+        "port_scan": 1781,
+        "benign": 775,
+        "http_flood": 10574,
+        "brute_force": 244
+      }
+    },
+    "test03": {
+      "split": "test",
+      "kind": "base",
+      "flow_berlabel": 14912,
+      "per_kelas": {
+        "benign": 757,
+        "brute_force": 196,
+        "http_flood": 13059,
+        "port_scan": 900
+      }
+    },
+    "evas01": {
+      "split": "evasion",
+      "kind": "evasion",
+      "flow_berlabel": 1053,
+      "per_kelas": {
+        "benign": 755,
+        "evasion_slow_scan": 228,
+        "evasion_slow_brute": 70
+      }
+    },
+    "ctrain01": {
+      "split": "train",
+      "kind": "chain",
+      "flow_berlabel": 20181,
+      "per_kelas": {
+        "benign": 517,
+        "port_scan": 6548,
+        "http_flood": 12724,
+        "brute_force": 392
+      }
+    },
+    "ctrain02": {
+      "split": "train",
+      "kind": "chain",
+      "flow_berlabel": 20293,
+      "per_kelas": {
+        "port_scan": 6229,
+        "http_flood": 13311,
+        "benign": 485,
+        "brute_force": 268
+      }
+    },
+    "ctrain03": {
+      "split": "train",
+      "kind": "chain",
+      "flow_berlabel": 18984,
+      "per_kelas": {
+        "http_flood": 11868,
+        "benign": 563,
+        "port_scan": 6229,
+        "brute_force": 324
+      }
+    },
+    "cval01": {
+      "split": "val",
+      "kind": "chain",
+      "flow_berlabel": 16894,
+      "per_kelas": {
+        "port_scan": 5205,
+        "http_flood": 10886,
+        "benign": 412,
+        "brute_force": 391
+      }
+    },
+    "ctest01": {
+      "split": "test",
+      "kind": "chain",
+      "flow_berlabel": 18795,
+      "per_kelas": {
+        "benign": 526,
+        "port_scan": 6829,
+        "http_flood": 11115,
+        "brute_force": 325
+      }
+    }
+  },
+  "sesi": [
+    "train01",
+    "train02",
+    "train03",
+    "train04",
+    "train05",
+    "train06",
+    "val01",
+    "val02",
+    "test01",
+    "test02",
+    "test03",
+    "evas01",
+    "ctrain01",
+    "ctrain02",
+    "ctrain03",
+    "cval01",
+    "ctest01"
+  ]
+}
