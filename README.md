@@ -7,6 +7,7 @@ tinggi yang berulang, sedangkan alert lain diputuskan oleh analis. Seluruh pengu
 
 Disusun oleh Dimas Fadilah Permana R dan Husnul Khotimah, S2 Informatika PJJ,
 Universitas Amikom Yogyakarta. Papernya ada di folder `paper/`.
+Video demo: https://youtu.be/EFVzu8IKiQ0
 
 ## Arsitektur
 
@@ -118,7 +119,7 @@ sensor/       konfigurasi Suricata
 lab/          penghasil lalu lintas normal, serangan, dan evasion
 training/     pelatihan model langsung dan tolok ukur UNSW-NB15
 analysis/     penghitung metrik, tinjauan ulang, dan pembuat gambar
-paper/        naskah paper dan skrip pembuatnya
+paper/        naskah paper (docx dan pdf)
 tests/        uji pelepasan blokir otomatis
 scripts/      orkestrasi pengumpulan dan evaluasi
 docker/       Dockerfile berlapis dan skrip target
