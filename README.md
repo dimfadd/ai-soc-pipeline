@@ -7,7 +7,7 @@ tinggi yang berulang, sedangkan alert lain diputuskan oleh analis. Seluruh pengu
 
 Disusun oleh Dimas Fadilah Permana R dan Husnul Khotimah, S2 Informatika PJJ,
 Universitas Amikom Yogyakarta. Papernya ada di folder `paper/`.
-Video demo: https://youtu.be/EFVzu8IKiQ0
+Video demo: https://youtu.be/mh_afrO-fUM
 
 ## Arsitektur
 
